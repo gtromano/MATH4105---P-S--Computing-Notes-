@@ -1,0 +1,526 @@
+# Week 9: Data Frames {#sec-week9}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4, out.width = "70%", fig.align = "center")
+```
+
+In this chapter, we will delve into the world of Data Frames, and next week, of Plotting.
+These are crucial concepts in Computational Mathematics that will enable us to handle and visualize data effectively.
+
+Before we start, we will need to import a very important library for writing modern R code: `tidyverse`.
+As mentioned earlier, R has changed a lot over the recent years, including more and more tools for functional programming, fast data manipulation, exploration, analysis and plotting.
+
+The `tidyverse` includes a wide range of packages that improve R for scientific computing.
+We have already seen one of those, in the past week: the `purrr` library.
+However, there's much more, other of the core packages in the `tidyverse` include `ggplot2` for data visualization, `dplyr` for data manipulation, and `tidyr` for data cleaning.
+By using these packages together, you can efficiently import, clean, manipulate, visualize, and analyze your data in a consistent and reproducible manner.
+This makes the `tidyverse` a powerful tool for modern scientific computing, and for this reason I heavily encourage you to use its functions and packages for the rest of this entire module and for your future analyses.
+
+To install the tidyverse (already installed on University Machines), run:
+
+```{r}
+#| eval: false
+install.packages("tidyverse")
+```
+
+And to load the package:
+
+```{r}
+library(tidyverse)
+```
+
+You only need to install a package once.
+But you have to load all the packages you want to use at the start of every session.
+As a suggestion, make sure the `library(tidyverse)` command sits at the top of your script from now on.
+
+In the previous chapters, we learned how to truly extract the power of functions.
+Well, one of the things introduced in `purrr`, and that goes really well with the `tidyverse` package, is the pipe operator.
+This operator allows you to pass the output of one function to another function as the first argument.
+**This translates the mathematical function composition** in programming, e.g. $(f_2 \circ f_1)(x)$.
+This operator is written as `|>` and is used to express a sequence of multiple operations in a more readable and intuitive way.
+In code, the equivalent of our expression would be `x |> f1 |> f2`.
+
+For example, if we want to compute the natural logarithm of the sum of the first 10 natural numbers, $\ln(1 + 2+ 3+ ... + 10)$, this is:
+
+```{r}
+x <- 1:10 # create a vector with the first 10 integers
+x |> sum() |> log()
+```
+
+In this example, we start with a vector `x` containing the numbers from 1 to 10.
+We then use the pipe operator to pass this vector to the `sum()` function, which calculates the sum of all elements in the vector.
+The result of this operation (55) is then passed to the `log()` function, which calculates the natural logarithm of the input.
+
+This code is equivalent to writing:
+
+```{r}
+x <- 1:10
+log(sum(x))
+```
+
+As you can see, using the pipe operator allows us to express the sequence of operations in a more readable and intuitive way.
+It can be particularly useful when working with complex data transformations, as it allows you to write code that closely matches the logical sequence of operations you have in mind.
+
+Remember that the pipe takes the output on its left and passes it **as the first argument** to the function on its right.
+For example, the function `log` takes as first argument the number and as second argument the base of our logarithm.
+If we want to compute the base-10 logarithm instead of the natural logarithm, we can do this by changing the second `base` argument after the piping:
+
+```{r}
+x <- 1:10
+x |> sum() |> log(base = 10)
+```
+
+This code is equivalent to writing:
+
+```{r}
+x <- 1:10
+log(sum(x), base = 10)
+```
+
+## Data Frames
+
+A **data frame** is a table-like data structure available in languages like R.
+It is similar to a spreadsheet or SQL table.
+Data frames are generally used for statistical analysis in R programming.
+
+In a data frame, the columns are named vectors, each containing a particular type of data (numeric, string, date, time).
+Unlike a matrix where every element must have the same data type, a data frame allows each column to have a different data type.
+This makes data frames more flexible for data analysis tasks where we often deal with data that have *heterogeneous* types.
+The columns of a data frame are often referred to as **variables** or **features** in statistics.
+In the context of mathematics or physics, these could be considered as **parameters** or **attributes**.
+The rows of the data frame correspond to a single observation across these variables.
+
+### Constructing and Accessing Data Frames
+
+Let's start by constructing a data frame.
+We'll use a dataset of different types of non-dairy milks, with their respective nutritional contents:
+
+| Milk Type | Calories | Protein (g) | Fiber (g) | Carbohydrates (g) | Sugars (g) | Fats (g) |
+|-----------|-----------|-----------|-----------|-----------|-----------|-----------|
+| Almond    | 60       | 1           | 1         | 8                 | 7          | 2.5      |
+| Soy       | 100      | 7           | 2         | 10                | NA         | 4        |
+| Oat       | 120      | 3           | NA        | 20                | 19         | 2.5      |
+| Rice      | 130      | 1           | NA        | 25                | NA         | 2.5      |
+
+In this dataset, the first column will be a `character` column, to indicate the type of the milk, whilst the others will be numericals.
+Furthemore, the "Fiber" and "Sugars" columns for Soy, Oat and Rice milk have NA values, indicating missing or not applicable data.
+This is often the case in real data, where usually information will not be available to us in the best way as possible.
+In this case, R will just tell us that we have a "Not Applicable (NA)" unknown value.
+
+Now, let's see how we can create this data frame in R:
+
+```{r}
+# Creating a data frame in R
+milk_df <- tibble(
+  Milk_Type = c("Almond", "Soy", "Oat", "Rice"),
+  Calories = c(60, 100, 120, 130),
+  Protein = c(1, 7, 3, 1),
+  Fiber = c(1, 2, NA, NA),
+  Carbohydrates = c(8, 10, 20, 25),
+  Sugars = c(7, NA, 19, NA),
+  Fats = c(2.5, 4, 2.5, 2.5)
+)
+print(milk_df)
+```
+
+**Accessing Variables** To access individual variables (columns) of the data frame, we can use the `$` or the `[]` operator:
+
+```{r}
+# Accessing the 'Calories' column in R
+
+# way 1
+milk_df["Calories"]
+
+# way 2
+milk_df$Calories
+```
+
+This will return the relative column.
+
+::: {.callout-note title="Note"}
+In R, we have two different behaviours if we use `df["COLNAME"]` compared to `df$COLNAME`. In the first case, a subset of our data frame is returned (and the class is mantained), in the second case, we return the column as a vector (without the column title!).
+:::
+
+Additionally, we can use the `select()` function from the `tidyverse` package to select columns.
+
+```{r}
+# Using the select() function in R
+milk_df |> select(Calories)
+```
+
+Recall that the pipe operator (`|>`) is used to chain operations together, so it will take whatever we have at the left, and use it as a first argument to the function to the right.
+The above R code is equivalent to `select(milk_df, Calories)`.
+Note, `select` will return the column as a subset of a data frame, and is equivalent to the `[""]` notation.
+Sometimes this can be better, as you might not want to change the type of your objects *inadvertently during execution*.
+
+**Accessing multiple columns.** To access multiple variables at the same time, we can pass a vector of variable names:
+
+```{r}
+# Accessing the 'Calories' and 'Protein' columns in R and storing it 
+# in a new variable
+calories_protein <- milk_df |> select(Calories, Protein)
+
+# alternative
+# calories_protein <- milk_df[c("Calories", "Protein")]
+
+calories_protein
+```
+
+Note that once we access (and store, as in this second example) a subset of a data frame, we get out another data frame. Note also that the `$` cannot access multiple columns.
+
+**Accessing rows.** To access individual rows in the data frames, we can use indexing.
+Similarly to vectors, to access multiple rows at the same time, we can pass a vector of row indices:
+
+```{r}
+# Accessing the first row in R
+milk_df[1, ]
+
+# Accessing the first and second rows in R
+milk_df[1:2, ]
+```
+
+When we use `[1:2, ]` on a data frame, we are working with a two-dimensional object.
+The `1:2` represents the row indices that we want to select, and the empty space after the comma indicates that we want to select all columns.
+So, `[1:2, ]` will select the first two rows and all columns of the data frame.
+This is different from selecting a vector because a vector is a one-dimensional object, and we only need to specify the indices of the elements we want to select.
+
+Having said that, we can also access a subset of the data frame by specifying both rows and columns **simultaneously**:
+
+```{r}
+# Accessing a subset of the data frame in R
+subset_df <- milk_df[1:2, c("Milk_Type", "Calories", "Protein")]
+# alternatively 
+# subset_df <- milk_df[1:2, 1:3]
+
+subset_df
+```
+
+**Overwriting Elements** We can, of course, overwrite and change elements of our data frames.
+For instance, the simplest thing we could do at the moment, is to fill in the missing values of our data frame for our column "Fibers".
+
+```{r}
+# Imputing missing values in R
+# overwriting the original dataset
+milk_df$Fiber[is.na(milk_df$Fiber)] <- c(1.2, 0.7)
+milk_df
+```
+
+Note that, to impute the missing values, we can also use the `replace_na()` function, but this function will overwrite all NAs in the dataset, leaving little to no flexibility.
+
+#### Accessing Information about the Data Frame
+
+We can access various information about the data frame, such as its dimensions, number of rows, number of columns, column names, and a summary of its contents, with a lot of different functions.
+These will be not explained in detail, but can be useful for a lot of reasons related to exploratory analysis.
+
+```{r}
+# Accessing information about the data frame in R
+# dimensions 
+dim(milk_df)
+# number of rows and columns
+nrow(milk_df)
+ncol(milk_df)
+
+# variable names
+colnames(milk_df)
+
+#variable names and types
+str(milk_df)
+
+# summary statistics
+summary(milk_df)
+```
+
+Based on the information above, how would you access the last 2 rows and the last 2 columns of your data frame?
+
+### Manipulating Data Frames
+
+When working with data in R, most of the time we need to perform some data manipulation.
+This could involve modifying our data frame, accessing specific parts of it that are of interest, or creating new variables based on existing ones.
+Fortunately, R provides a set of powerful functions for these tasks.
+
+In R, we have `bind_rows`, `filter`, `arrange`, and `mutate`.
+We will now explore each of these functions in detail.
+
+#### Adding New Rows
+
+To add new rows (or collate two data frames together!) we can use the function `bind_rows`.
+This is formally referred to *concatenating*, which means to create a new data frame by attaching new rows to a data frame from a different one that shares the same columns.
+
+```{r}
+# Creating a new data frame in R
+extra_milk_df <- tibble(
+  Milk_Type = c("Cashew", "Hazelnut"),
+  Calories = c(80, 130),
+  Protein = c(0.7, 2),
+  Fiber = c(1, 2),
+  Carbohydrates = c(2, 8),
+  Sugars = c(0.5, 3),
+  Fats = c(3, 9)
+)
+
+# attaching new rows to our existing data frame
+milk_df <- milk_df |> bind_rows(extra_milk_df)
+milk_df
+```
+
+Note that you can use also the `rbind` function that we have seen in the past week.
+
+#### Adding New Columns
+
+Adding new columns allows us to easily add new columns that are functions of existing ones.
+In R, we use `mutate()`.
+
+```{r}
+#| R.options:
+#|   width: 100
+# Compute percentage of sugars over carbohydrates in R
+# Then, adding the total weight of the components and computing the 
+# protein content
+milk_df <- milk_df |> mutate(sugar_percent = (Sugars / Carbohydrates) * 100, 
+                              tot_wei = Protein + Fiber + Carbohydrates + Fats,
+                              protein_content = Protein / tot_wei * 100)
+milk_df
+```
+
+The advantage of using `mutate` over directly overwriting columns is that this function allows you to reference other columns that are being created within the same call.
+This makes it possible to create multiple interdependent columns in one go.
+In contrast, when overwriting columns directly, you would have to create each new column one at a time, which could be less efficient and harder to read.
+
+If we had to do the same code manually, each one at a time, this would have looked like the following:
+
+```{r}
+### equivalent to above statement
+
+# Compute percentage of sugars over carbohydrates in R
+milk_df$sugar_percent <- (milk_df$Sugars / milk_df$Carbohydrates) * 100
+
+# Then, adding the total weight of the components
+milk_df$tot_wei <- milk_df$Protein + milk_df$Fiber + milk_df$Carbohydrates + milk_df$Fats
+
+# Finally, computing the protein content
+milk_df$protein_content = milk_df$Protein / milk_df$tot_wei * 100
+
+milk_df
+```
+
+You can see how this makes the code longer and potentially harder to read.
+
+Note also how, over the rows of soy and rice, the `sugar_percent` column has missing values, and similarly the `protein_content` variable has skewed values: this is because the value of the sugar content was missing originally.
+Be careful about missing values!
+
+#### Filtering Rows
+
+Filtering allows us to focus on a subset of the rows of a data frame.
+This is based on the result of a vectorised logic expression.
+In a way, we have already seen this in the past when selecting subsets of vectors!
+In R, we use `filter()`.
+
+```{r}
+# Filtering rows where Calories is greater than 100 in R
+milk_df |> filter(Calories > 100)
+```
+
+#### Reordering Rows
+
+Reordering allows us to arrange the rows in the data frame in a specific order.
+In R, we use `arrange()`.
+
+```{r}
+milk_df <- milk_df |> arrange(desc(sugar_percent))
+milk_df
+```
+
+These examples show the power of modern R for data manipulation!
+By these functions we can perform complex data manipulations with just a few lines of code.
+
+Now the coolest thing, is that you can run all the commands above (and more!) in one single statement, through the power of the pipe (`|>`).
+See the chunk below:
+
+```{r}
+milk_df |>
+  filter(!is.na(Sugars)) |>
+  mutate(sugar_percent = (Sugars / Carbohydrates) * 100, 
+         tot_wei = Protein + Fiber + Carbohydrates + Fats,
+         protein_content = Protein / tot_wei * 100) |>
+  arrange(desc(protein_content)) |>
+  select(Milk_Type, protein_content)
+```
+
+### A Real Data Frame
+
+Now that we have the basis of manipulating data frames, before proceeding to the next steps, let's work with a real-world data frame: `mtcars`!
+This data frame is available in R natively and contains various car attributes.
+However, to simulate a real world scenario, we'll see how to import it from a csv file.
+
+```{r}
+#| echo: false
+# saving the mtcars dataset in a hidden code chunk to hide it from the rendered version
+# and make these notes portable
+to_save_mtcars <- mtcars
+write_csv(to_save_mtcars, "mtcars.csv")
+```
+
+#### Importing the Data Frame
+
+First, let's import the `mtcars` data frame.
+You'll need to download this from Moodle, and save it under your working directory as "mtcars.csv".
+Remember that we learned how to read from CSV files in @sec-week2!
+Well, this is the first time we are doing this in a practical sense.
+
+```{r}
+# Importing the data frame in R
+mtcars <- read.csv("mtcars.csv")
+```
+
+#### Understanding the Data Frames
+
+The `mtcars` data frame contains the following columns:
+
+-   `mpg`: Miles/(US) gallon
+-   `cyl`: Number of cylinders
+-   `disp`: Displacement (cu.in.)
+-   `hp`: Gross horsepower
+-   `drat`: Rear axle ratio
+-   `wt`: Weight (1000 lbs)
+-   `qsec`: 1/4 mile time
+-   `vs`: Engine (0 = V-shaped, 1 = straight)
+-   `am`: Transmission (0 = automatic, 1 = manual)
+-   `gear`: Number of forward gears
+-   `carb`: Number of carburetors
+
+#### Exploring your data frame
+
+We can display the first few values of the data frame using the `head()` function in R.
+
+```{r}
+# Displaying the first few values in R
+head(mtcars)
+```
+
+In RStudio, you can also explore the data frame visually via the `View()` function.
+This opens the data frame in a spreadsheet-like view, which can be very useful for getting a sense of the data.
+A shortcut for this is via the "spreadsheet" button on your environment pane, highlighted in yellow in the figure below:\
+\
+![](images/chapter5/view_button.png){width="468"}
+
+Try to click it!
+
+#### Factor (or Categorical) Variables
+
+In R, a factor is a variable that can take on a limited number of distinct values, such as 'yes' and 'no'.
+It's used to store categorical data.
+
+In the `mtcars` data frame, the `vs` and `am` columns are currently integers, but they represent categorical data.
+In fact, one represent the engine type of the car, and the other the type of transmission.
+Therefore, to specifically tell our programming languages this, we should convert them to factors.
+This will affect many things when dealing with those variables, like producing summaries or displaying those in plots.
+
+Here's how we can do this:
+
+```{r}
+# Converting to factors in R
+mtcars <- mtcars |> 
+  mutate(vs = factor(vs,
+                     labels = c("V-shaped", "straight")),
+         am = factor(am,
+                     labels = c("automatic", "manual")))
+
+# Checking the conversion
+str(mtcars)
+```
+
+This code converts the `vs` and `am` columns to factors and then checks that the conversion was successful via the `str` function.
+
+### Group by and summarise
+
+Ok cool, we know how to handle data frames.
+Great.
+However, this is the time we make something useful of them, no?
+Like, for instance, extracting information.
+You know, starting to see the patterns, connecting the dots.
+All of that crazy stuff that they do in Social Media companies, like learning your family favorite band's, the type of food they're eating, or the dance moves they're doing every morning.
+You know, turning things and people into numbers, the favorite statistician's activity.
+
+![](images/chapter5/distopia.jpeg){width="512"}
+
+We’ve learned how to compute summary statistics like mean and max for entire data frames. However, this doesn’t always reveal the full story. Consider now individuals and observations that share common characteristics (such as a person’s city or a car’s engine type). We can group data by these variables, and analyse them separately. When we do so patterns begin to emerge from the numerical chaos. 
+
+In this subsection, we will learn how to create groups of observations, and aggregate and summarize information within the groups, allowing us to uncover more meaningful insights.
+
+A **grouped data frame** is a version of the data frame split into groups based on specified conditions.
+Each group is a subset of data frame rows that have the same values in specified columns.
+Grouping is a powerful concept because it allows you to perform operations on subsets of the data frame.
+This is achieved via `group_by`.
+
+Then, the `summarise` function applies a transformation to one or more columns within each subgroup of a grouped data frame.
+This transformation is typically an aggregation operation that reduces each subgroup to a single row, such as computing the mean, sum, or count.
+Graphically:
+
+![](images/chapter5/groupbysumm.png){width="612"}
+
+Let's use our `mtcars` data frame to illustrate these functions work.
+First, we'll compute the average miles per gallon (mpg) and horsepower (hp) across various engine types (vs).
+In the `mtcars` data frame, the `vs` column represents the engine type: 0 for V-shaped and 1 for straight.
+In our graph above one would be the circle, the other the square.\
+We will group by the `vs` column, and we will run a summary, the mean, in this case, for the variables `mpg` and `hp` .
+In our graph `mean(mpg)` would be $f_1(V1)$, and `mean(hp)` would be corresponding to $f_2(V2)$.
+
+```{r}
+# Group by 'vs' and compute average 'mpg' and 'hp' in R
+mtcars |>
+  group_by(vs) |>
+  summarise(avg_mpg = mean(mpg), avg_hp = mean(hp))
+```
+
+The results show that the average mpg are higher for straight engines compared to V-shaped engines.
+Controversely, on the other hand, the average horse power are lower for straight engines compared to V-shaped engines.
+This could be due to the design and efficiency differences between the two engine types: usually straight engines are for regular small cars, whilst V-shaped engines tend to be in sports cars.
+The first will be more efficient and be less powerful compared to the second.
+See?
+We have extracted information!
+
+We can make this example more and more complicated.
+Let's add a second grouping variable: the type of transmission (am).
+In the `mtcars` data frame, the `am` column represents the transmission type: 0 for automatic and 1 for manual.
+
+```{r}
+# Group by 'vs' and 'am', and compute average 'mpg' and 'hp' 
+# and min qsec
+mtcars |>
+  group_by(vs, am) |>
+  summarise(avg_mpg = mean(mpg),
+            avg_hp = mean(hp),
+            min_qsec = min(qsec))
+```
+
+By adding a second grouping variable, we can explore more complex relationships in our data.
+Looking at the mtcars analysis, we see that cars with automatic transmissions from the 1973-74 era generally consumed more fuel and took longer to accelerate, regardless of the engine type.
+Hold up, isn't that contrary to what we know about cars today?
+Well, remember, this data is from the early 70s when automatic transmissions were mostly hydraulic and not as efficient as they are now.
+
+Fast forward to today, and you'll find that automatic transmissions can be just as, if not more, fuel-efficient than manual ones.
+They can even outpace manual transmissions in terms of acceleration in certain vehicles!
+
+Just think about F1: while it's true that drivers have control over gear changes, it's not entirely manual.
+They use a semi-automatic transmission system where they initiate gear changes using paddles on the steering wheel, but the actual gear change is performed by an onboard computer.
+So, while our analysis holds true for the cars of yesteryears, the automotive world has come a long way since then!
+
+::: {.callout-tip title="Exercise 9.1: An mtcars analysis"}
+
+In this exercise, we will further explore the `mtcars` dataset.
+The goal is to create a new variable, efficiency, and summarise the data to produce meaningful statistics.
+You should:
+
+1.  Create a new column "efficiency" which is the ratio of miles per gallon to horsepower.
+
+2.  Filter the data to only include cars with the straight engine.
+
+3.  Arrange these cars in descending order of efficiency and print the head of our data frame.
+
+4.  Group the original data by type of transmission and number of cylinders.
+
+5.  Calculate the average efficiency for each group.
+
+Do our finding reflect what we mentioned above?
+:::

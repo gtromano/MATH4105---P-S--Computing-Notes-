@@ -1,0 +1,365 @@
+# Week 4: Vectors {#sec-week4}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4, out.width = "70%", fig.align = "center")
+```
+
+We now introduce the first (and the most fundamental!) data structures in programming: vectors. Vectors, as in maths, are ordered collections of values that can be manipulated as a single unit. All elements in a vector need to be homogeneous, e.g. of the same type, for example we cannot have a vector with a string and an integer together. Later on, when we will introduce matrices, we will find out that these are nothing but a collection of vectors (vectors of vectors).
+And we, in maths, know how powerful linear algebra is: through vectors, we can store, process, and analyze large amounts of numerical data efficiently and elegantly.
+
+## Creating vectors
+
+We will now see how to create and use vectors in R, and how to perform element wise operations on vectors.
+
+To create a vector in R, we use the `c` function, which stands for concatenate. The `c` function takes one or more values as arguments, and returns a vector that contains those values. For example, we can create a vector that contains the numbers 1, 2, and 3, as shown below:
+
+```{r}
+# Creating a vector in R
+x <- c(1, 2, 3)
+x
+```
+
+Before we proceed it is probably a good time to introduce what a library is. 
+
+### Libraries
+
+A library is a collection of code that provides predefined functions, classes, variables, and other resources that can be used by other programs. Libraries can save time and effort by allowing programmers to reuse existing code and avoid writing everything from scratch. Libraries can also enhance the functionality and the performance of a programming language by offering specialized tools and features that are not built-in.
+
+In R, libraries are imported via the command `library`. For example, at one point, we will be calling the tidyverse library, that is a collection of functions for modern R:
+
+```{r}
+library(tidyverse)
+```
+
+We call these at a later time as R has already plenty of scientific computing functions and structures built in.
+
+### Creating sequences
+
+One of the common ways to create vectors is to use sequences. Sequences are ordered collections of values that follow a certain pattern or rule. Sequences can be useful for generating data, plotting, or creating loops, as we will see later on.
+As you will see, R uses functions such `:` or `seq` to create and initialize vectors. We will see how to create sequences of integers, any sequence of equally spaced numbers, and finally, how to initialize an empty vectors with all same values.
+
+**To create a sequence of integers in R**, we can use the colon operator `:`. This takes two integers as arguments, and returns a vector that contains all the integers from the first argument to the second argument, with a step size of 1. For example, we can create a sequence of integers from -5 to 10, as shown below:
+
+```{r}
+# Creating a sequence of integers from -5 to 10
+x <- -5:10
+x
+```
+
+**To create any sequence**, we can use the `seq` function in R. For example, we can create a sequence of numbers from 0 to 1, with a step size of 0.1, or with a length of 11, as shown below:
+
+The `seq` function in R can take named arguments, such as `from`, `to`, `by`, or `length.out`, to specify the parameters of the sequence.
+
+```{r}
+# Creating a sequence of numbers from 0 to 1, with a step size of 0.1
+x <- seq(from = 0, to = 1, by = 0.1)
+x
+
+# Creating a sequence of numbers from 0 to 1, with a length of 11
+y <- seq(from = 0, to = 1, length.out = 11)
+y
+```
+
+**Empty vectors.** Lastly, there might be some cases where we have to create an empty vector in R. An empty vector can be useful for initializing a vector that will be filled with values later, as we will see in the next chapters. For this, we can use the `vector` function, and specify the type and the length of the vector. An empty vector is a vector that contains no values, but has a predefined type and length. For example, we can create an empty vector of type numeric and length 5, as shown below:
+
+```{r}
+# Creating an empty vector of type numeric and length 5
+x <- vector(mode = "numeric", length = 5)
+x
+```
+
+Note that the `vector` function in R takes the `mode` argument to specify the type of the vector, and the `length` argument to specify the length of the vector. 
+
+## Modifying vectors
+
+One of the main advantages of using vectors is that we can perform elementwise operations on them. Elementwise operations are operations that are applied to each element of the vector individually, and return a new vector that contains the results. Elementwise operations preserve the shape and the length of the vector, meaning that the resulting vector has the same number of elements as the original vector.
+
+For example, we can add, subtract, multiply, or divide a vector by a scalar (which is a single value):
+
+```{r}
+x <- 1:5
+
+# Raw vector
+x
+
+# Adding a scalar to a vector
+x + 1
+
+# Subtracting a scalar from a vector
+x - 1
+
+# Multiplying a vector by a scalar
+x * 2
+
+# Dividing a vector by a scalar
+x / 2
+```
+
+The element wise operations are performed by using the same arithmetic operators as the past chapter, such as `+`, `-`, `*`, and `/`.
+
+### Functions and algebra with vectors {#sec-vec-func}
+
+But we can do more! One of the benefits of using vectors is that we can apply a whole function, such as `sin(.)` or `log(.)`, on the entire vector elementwise. This means that the function is applied to each element of the vector individually, and returns a new vector that contains the results. For example, let's apply the `sin(.)` function, which calculates the sine of an angle in radians, on a vector that contains the angles $0$, $\pi/2$, $\pi$, and $3 \pi/2$:
+
+```{r}
+# Creating a vector of angles in radians
+x <- c(0, pi/2, pi, 3*pi/2)
+x
+
+# Applying the sin function on the vector elementwise
+sin(x)
+```
+
+The function is applied to each element of the vector individually, and returns a new vector that contains the results. Note also that by default the results are in scientific notation.
+
+We can also apply many other functions! Go back to the introduction of @sec-week1 and see how many of the functions we introduced already, such as `log()`, run elementwise on vectors.
+
+And as we can sum two scalars, another benefit of using vectors is that we can do elementwise product and sum of two vectors. If two vectors are the same length, this will return a new vector that contains the elementwise results of your desired operation:
+
+```{r}
+# Creating two vectors of the same length
+x <- 1:4
+y <- 5:8
+
+# Doing elementwise product of two vectors
+x * y
+
+# Doing elementwise sum of two vectors
+x + y
+```
+
+The elementwise product and sum are performed by using the same arithmetic operators as before, such as `*` and `+`. Note also that the elementwise product and sum preserve the shape and the length of the vectors, meaning that the resulting vector has the same number of elements as the input vectors.
+
+### Doing the dot product of two vectors
+
+Lastly, one important operation that we can do with vectors is the dot product, and this will be super useful to you in the future as you will deal with applications in linear algebra, geometry, and machine learning. Recall that the dot product takes two vectors of the same length, and returns a single number that is the sum of the elementwise products of the vectors. For example, the dot product of the vectors `[1, 2, 3, 4]` and `[5, 6, 7, 8]` is `1*5 + 2*6 + 3*7 + 4*8 = 70`.
+
+To calculate the dot product of two vectors in R, we use the `%*%` operator, which performs matrix multiplication. If the input vectors are one-dimensional, the matrix multiplication is equivalent to the dot product. For example, we can calculate the dot product of two vectors, as shown below:
+
+```{r}
+# Doing the dot product of two vectors
+x %*% y
+```
+
+Note that the dot product requires the input vectors to have the same length, otherwise it will produce an error.
+
+We will cover how to do algebra with R in @sec-week8. 
+
+## Accessing vectors
+
+We will see now how to access the elements of a vector. Accessing the elements of a vector is important as it allows us to select, extract and even modify specific values or subsets of values from a vector.
+
+### Checking the size and dimension of a vector
+
+Before we access the elements of a vector, it is useful to know the size and the dimension of the vector. **The size** of a vector is the number of elements that it contains. **The dimension**, on the other hand, is the number of axes or directions that it has. For example, a one-dimensional vector has only one axis or direction, and a two-dimensional vector or a matrix will have two axes or directions, such as rows and columns.
+
+To check the size and the dimension of a vector in R, we can use the `length` function to get the size of a vector, and the `dim` function to get the dimension of a vector.
+
+```{r}
+# Creating a vector of numbers
+x <- 1:4
+
+# Checking the size of the vector
+length(x)
+
+# Checking the dimension of the vector
+dim(x)
+```
+
+The `length` function returns the number of elements in the vector, which is 4, and the `dim` function returns `NULL`, which means that the vector has no dimension. This is because a vector in R is always one-dimensional, and the `dim` function is more useful for higher-dimensional objects, such as **matrices** or **data frames**. We will learn about these structures later on, so do not worry about it for now. 
+
+### Accessing Vector Elements
+
+We can access the elements of the vector by using indexing. Indexing is a way of referring to a specific element or a subset of elements of a vector by using their position or location. Every element of a vector, in fact, has an index, that is a number that indicates its order in the vector.
+
+R uses what is called *one-based* indexing. This means that R starts counting the elements of a vector from 1, e.g. the first element starts at one:
+
+```{r}
+# The index will be
+    #  1  2  3  4
+x <- c(1, 2, 3, 4)
+```
+
+Let's see how to practically access the single elements by using indexing.
+
+In R, the elements of a vector are indexed from 1 to the size of the vector, and we can use the square brackets `[ ]` to access them by using their index.
+
+```{r}
+# Accessing the first element of the vector
+x[1]
+
+# Accessing the last element of the vector
+x[length(x)]
+
+# Accessing any element of the vector
+x[3]
+```
+
+The first element of the vector has an index of 1, the last element of the vector has an index of the size of the vector, which is 4. The square brackets `[ ]` are used to access the elements of the vector: therefore the index must be an integer between 1 and the size of the vector, otherwise it will produce an error or a missing value.
+
+#### Accessing multiple elements at once
+
+In addition to accessing a single element of a vector, we can also access multiple elements at once by using indexing. This can be useful for selecting, modifying, or extracting specific values or subsets of values from a vector. There are different ways to access multiple elements at once, depending on the criteria or the pattern that we want to use.
+
+- To access any sequence of elements of a vector, we can use sequences of integers as indices. This means we can use the colon operator `:` to create sequences of integers in R, as we saw in the previous section, and use these to access and splice the first three elements, the last three elements, or even the *even-indexed* elements of a vector (pun not intended).
+
+```{r}
+# Creating a vector of the first 6 integers
+x <- 1:6
+
+# Accessing the first three elements of the vector
+x[1:3]
+
+# Accessing the last three elements of the vector
+# index is 4, 5, 6
+x[(length(x) - 2):length(x)]
+
+# Accessing the even-indexed elements of the vector
+x[seq(from = 2, to = length(x), by = 2)]
+```
+
+Recall that R uses one-based indexing. The sequences of integers for accesing the indeces are created by using the colon operator `:` or the `seq` function in R. The sequences of integers can have different start, end, or step values, depending on the desired subset of elements. Try to experiment a bit with the start and end values of the subsets introduced above! 
+
+- Similarly, we can use vectors of integers as indices to access multiple elements *at every location*. To do so, we will first create some vectors, and then use those vectors to access the elements of other vectors respectively. For example, we can access three elements at random of a vector, as shown below:
+
+```{r}
+# Accessing element 2, 5 and 6 of the vector
+x[c(2, 5, 6)]
+
+# note how in this way we can shuffle order!
+x[c(2, 6, 5)]
+```
+
+To access multiple elements at random of a vector, we can also use vectors of booleans as indices. Vectors of booleans are collections of logical values, as introduced above, e.g. either `TRUE` or `FALSE`. In this case, it is important that the vectors of booleans have the same length as the vector, and that only the elements that correspond to `TRUE` values are selected.
+
+```{r}
+# boolean index vector:
+#                    2                   5     6
+index <- c(FALSE, TRUE, FALSE, FALSE, TRUE, TRUE)
+
+# Accessing element 2, 5 and 6 of the vector
+x[index]
+```
+
+Why is this useful? Well, with this trick, we can use logical operators obtained by logical arithmetic to create vectors of booleans in R. For example, we can access the elements that are greater than 3 of a vector, as shown below:
+
+```{r}
+# Creating a vector of numbers
+x <- c(1, 2, 3, 4, 5, 6)
+
+# Accessing the elements that are greater than 3 of the vector
+x[x > 3]
+
+# Accessing even elements 
+x[x %% 2 == 0]
+```
+
+#### Overwriting elements of vectors
+
+Finally, as we can overwrite variables, we can overwrite single (or multiple!) elements of a vector without modifying the entire vector. This is essentially achieved by selecting the elements of interest, and then assigning new elements to those. The replacement, of course needs to be of the same length of the elements we wish to replace. If the new values are not compatible with the type and the length of the vector, R will produce an error or a warning.
+
+In R, we can use the square brackets `[ ]` to access the elements of the vector by using their index, and the left arrow `<-` to assign new values to them. For example, to overwrite the first element, the last element, and the third element:
+
+```{r}
+# Creating a vector of numbers
+x <- c(1, 2, 3, 4)
+
+# Overwriting the first element of the vector
+x[1] <- 10
+x
+
+# Overwriting the last element of the vector
+x[length(x)] <- 20
+x
+
+# Overwriting any element of the vector
+x[3] <- 30
+x
+```
+
+Note that the final vector has the three elements we accessed all changed. 
+As mentioned, we can select and replace multiple elements simultaneously in a single command, look for instance at the code below. 
+
+::: {.callout-tip title="Exercise 4.1: Vector FizzBuzz"}
+You are ready to see your first complex program. Can you tell what it does?
+Break down, comment and describe the following code, and adapt it do perform Skibbidifizzbuzz.
+
+```{r}
+x <- 1:100
+
+fizz_index <- x %% 3 == 0
+buzz_index <- x %% 5 == 0
+
+x[fizz_index] <- "fizz"
+x[buzz_index] <- "buzz"
+x[fizz_index & buzz_index] <- "fizzbuzz"
+x
+```
+
+Small hint: You should be careful about the type of output vector in R. You'll notice now it's a character vector.
+:::
+
+### Some Useful Functions
+
+We finish this chapter with few useful functions that work with vectors. Those will come in handy in your scientific computing endeavors, as they're all functions that are necessary to extract useful information from our vectors.
+
+Let's start with considering a very simple quadratic function: 
+
+$$
+y = x^2 - x
+$$
+
+```{r}
+#| echo: false
+library(ggplot2)
+quad_df <- data.frame(x = seq(-5, 5, by = 0.1)) |>
+  mutate(y = x^2 - x)
+ggplot(quad_df) + aes(x = x, y= y) + geom_line() + theme_minimal()
+```
+
+Now, let's say we want to evaluate this function over a sequence of values between -5 and 5 (those values plotted).  
+To code this, we learned we can do simply some algebra with vector:
+
+```{r}
+# Create a sequence of numbers 
+# from -5 to 5 with increments of 0.1
+x <- seq(-5, 5, by = 0.1)
+
+# Compute the value of x^2 - x for each
+# element of x and assign it to y
+y <- x^2 - x
+```
+
+Now that we have our $y$ values, let's see what we can get from it! See if what you see in the output matches what you see in the plot!
+
+```{r}
+# Find the maximum value of y
+max(y)
+
+# Find the minimum value of y
+min(y)
+
+# Find the index of the element
+# in y that has the maximum value
+which.max(y)
+
+# Find the index of the element
+# in y that has the minimum value
+which.min(y)
+
+# Find the minimum value of y
+# (equivalent to above, why?)
+y[which.min(y)]
+
+# Check which elements of y are 
+# less than 0 and return a logical vector
+neg_index <- y < 0
+
+# Find the indices of the elements
+# in y that are less than 0
+which(neg_index)
+
+# print the elements in y that are less than 0
+y[which(neg_index)]
+```

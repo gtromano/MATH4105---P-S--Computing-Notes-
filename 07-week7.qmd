@@ -1,0 +1,212 @@
+# Week 7: Functional Programming I {#sec-week7}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4, out.width = "70%", fig.align = "center")
+```
+
+## An intro to Functional Programming {#sec-fp-intro}
+
+We have seen so far two concepts from past week on how to run functions over collections of objects (in our case vectors). From [this section](#sec-vec-func) we learned how to run a function on a vector, whilst last week, we learned how to implement [looping](#sec-looping), with `for` or `while` cycle, changing things as you go. We learned, *most importantly*, that we should use the for cycle if and only if we have state. Well, this is not my personal opinion only, as a matter of fact, there's a programming philosophy called *functional programming*. Hadley, in his Advanced R book (sources in the index), gives a beautiful definition that sums up the properties of **a functional programming language**:
+
+-   Functional languages have *first class functions*. This means that functions are the primary building blocks. In this style, you can do a lot with functions. For example, you can treat functions just like vectors: you can assign them to variables, store them in lists, pass them as arguments to other functions, create them inside functions, and even return them as the result of a function.
+
+-   In functional languages functions are *pure*. This means that they satisfy the following two properties:
+
+    1.  The output of a function depends only on its inputs. This means if you call a function with the same inputs, you'll always get the same output.
+
+    2.  A function doesn't change anything outside of it, like a *global* variable (from the global enviroment), or do something like writing to disk or displaying to the screen. These are called side-effects.
+
+Funny enough, he quotes Stroustroup, the father of C++:
+
+*"To become significantly more reliable, code must become more transparent. In particular, nested conditions and loops must be viewed with great suspicion. Complicated control flows confuse programmers. Messy code often hides bugs."*
+
+--- Bjarne Stroustrup\
+
+![The father of c++](https://i.redd.it/x00fit1u9ol11.png){width="472"}
+
+In a way you have already written in a functional programming way from the beginning of this module, with the exception of the loops in the past chapter. However, in this chapter, we will be introducing a couple of more concepts that should get rid of for cycles most of the times!
+
+## Lambda Functions and Function Factories
+
+A lambda function, also known as an anonymous function, is a function that is defined without a name, e.g. a function assigned to a variable. Lambda functions can have any number of arguments but **only one expression**, which is immediately evaluated and returned.
+
+**In R**, we assign functions to variables by default (one of the reasons I prefer it as a language). Hence the only difference between a function and a lambda function (as you will see), is that a lambda function is only one expression long, so we don't need to use the brackets `{}`. **Recently from version 4.1**, the lambda notation has been replaced by the `\` keyword, e.g. `function()` is equivalent to `\()`.
+
+Also, **we can avoid the return statement**, which makes them very easy and compact to write.
+
+For example:
+
+```{r}
+# Define a lambda function in R
+add_two_numbers <- function(x, y) x + y
+
+# equivalently, from R 4.1.0
+add_two_numbers <- \(x, y) x + y
+
+# Use the lambda function
+add_two_numbers(1, 2)
+```
+
+In the above examples, we've defined a lambda function `add_two_numbers` that takes two arguments `x` and `y`, and returns their sum. When we call this function with `1` and `2`, as we would expect from any regular function, it returns `3`.
+
+Now the cool stuff, as mentioned above, is that you can have a function that takes a number (or vector) as an input and return a function as output. This is often referred to as a **function factory**. To do so, we have to define functions inside functions, and then return those newly defined functions. Well, lambda functions, being compact, are the perfect candidate for this task.
+
+Here is an example:
+
+```{r}
+# Define a function factory in R
+make_power <- function(exponent) {
+  # lambda here
+  pow <- \(x) x^exponent
+  return(pow)
+}
+# Use the function factory
+cube <- make_power(3)
+cube(2)  # Outputs 8
+to_the_tenth <- make_power(10)
+to_the_tenth(2) # Outputs 1024
+```
+
+In the above examples, we've defined a function factory `make_power` that takes a number `exponent` as input (the exponent of our exponentiation function we want to built) and returns a function `pow` that raises its input `x` to the power of `exponent`. When we call this function factory with the argument `3`, it returns a function `cube` that cubes its input. When we call this `cube` function with the argument `2`, it returns `8`. Similarly, we create a function `to_the_tenth` that returns a function capable of doing the power of 10 of an input number.
+
+This technique, sometimes referred as *currying*, is often used in functional programming to transform a function that takes multiple arguments into a series of functions that each take a single argument. It works with existing functions as well, and can be extremely useful in many situations, in particular when you have many arguments and you're only interested in changing one. Let's give a longer example.
+
+Let's have a look at this weird function:
+
+$$
+f(x) = x^2 + x *  \sin(x - 1.5 x^2)
+$$
+
+```{r}
+#| echo: false
+library(tidyverse)
+f <- \(x) x^2 + x *  sin(x - 1.5 * x^2)
+
+curve_plot <- ggplot(data.frame(x = seq(0, 5, length.out = 1000)) |> mutate(y = f(x)), aes(x=x, y=y)) + 
+  geom_line() + 
+  theme_minimal() +
+  ylab("f(x)")
+
+curve_plot
+```
+
+Say we want to study numerically its local maxima, and to do so we want to evaluate the function on two grids of different resolutions: for example, a grid with 10 values (in red), and another grid with 100 values (in black):
+
+```{r}
+#| echo: false
+curve_plot + 
+  geom_point(data = data.frame(x = seq(0, 5, length.out = 100)) |> mutate(y = f(x)), aes(x=x, y=y), alpha = .7)+ 
+  geom_point(data = data.frame(x = seq(0, 5, length.out = 10)) |> mutate(y = f(x)), aes(x=x, y=y), col = "red") 
+```
+
+This is a task that you will find yourself doing a lot of times when designing numerical simulations. With currying, we can code multiple grids in a neat and elegant fashion:
+
+```{r}
+# overloading the arguments of seq to return 
+# a lambda that takes an upper argument
+grid_factory <- function(len) {
+  make_grid <- \(up) seq(from=0, to=up, length.out = len)
+  return(make_grid)
+} 
+
+# our function
+f <- \(x) x^2 + x *  sin(x - 1.5 * x^2)
+
+### low resolution grid maker
+g1 <- grid_factory(10)
+
+# max up to 2.5 (low res)
+y <- f(g1(2.5))
+max(y)
+
+# max up to 4 (low res)
+y <- f(g1(4))
+max(y)
+
+### high resolution grid maker
+g2 <- grid_factory(100)
+
+# max up to 2.5 (high res)
+y <- f(g2(2.5))
+max(y)
+
+# max up to 4 (high res)
+y <- f(g2(4))
+max(y)
+```
+
+In this example, we define a `grid_factory` function that takes a single argument `len` and returns a lambda function that takes an upper argument up. The lambda function generates a sequence of numbers between 0 and up with a specified length `len`.
+
+We then define our function `f` to evaluate our expression $x^2 + x * sin(x - 1.5 * x^2)$.
+
+We use the `grid_factory` function to create two functions to compute grids of different resolutions, `g1` and `g2`, and use these grids to compute the maximum value of `f(x)` for different values of `x`.
+
+### Functions as arguments
+
+Recall you can pass down functions as arguments too. To do so, you will need to pass down just the function name, e.g. `f`, rather then the function evaluated, `f(...)`.
+Say that we want to generalise the previous code to work with multiple different functions, then, it would make sense to write another function that takes said functions as input, and applies the grid evaluation:
+
+```{r}
+# this function will take a function and 
+# a grid function to evaluate some values 
+# up to one given point
+max_over_grid <- function(f, grid, up) {
+ y <- f(grid(up))
+ max(y)
+} 
+
+# our old function
+f_1 <- \(x) x^2 + x *  sin(x - 1.5 * x^2)
+
+# a couple of other functions
+f_2 <- \(x) x^3 - x *  cos(x - 1.5 * x^2)
+f_3 <- \(x) log((x+0.1)^2) + x *  sin(x - 1.5 * x^2)
+
+# run the functions on the grid
+# recall what g1 was?
+max_over_grid(f_1, g1, 4)
+max_over_grid(f_2, g1, 4)
+max_over_grid(f_3, g1, 4)
+```
+
+Try swapping `g1` for `g2` and see what happens!
+
+### Fizzbuzz v10299384
+
+We're about to create a weird overly-engineered version of FizzBuzz: `fizzbuzz_v10299384` (the vector solution we had in @sec-week4 was pretty elegant already, so use that in coding interviews). What will follow is an example *for you to break* to illustrate the possibilities of functional programming.
+
+```{r}
+# A lambda that prints a message 
+# given a remainder
+remainder_printer <- \(p, q, message)
+  if (p %% q == 0) message else ""
+
+fizzbuzz_v10299384 <- function(x) {
+  f <- \(printer)
+    \(x) paste0(printer(x, 3, "fizz"), printer(x, 5, "buzz"))
+
+  # creating a new function and calling it directly!
+  out <- f(remainder_printer)(x)
+
+  if (nchar(out) == 0)
+    out <- x 
+  out
+}
+
+fizzbuzz_v10299384(15)
+fizzbuzz_v10299384(7)
+```
+
+What on earth is going on? Well, let's try to break it down:
+
+-   `remainder_printer` is a lambda function that takes three arguments: `p`, `q`, and `message`. It checks if `p` is divisible by `q` (i.e., `p` modulo `q` equals `0`), and if so, it returns `message`; otherwise, it returns an empty string.
+-   `fizzbuzz_v10299384` is a function that takes one argument: `x`, our number, and returns the FizzBuzz string.
+    -   It defines a lambda function `f` that takes one argument: `printer` (which is expected to be a function). It returns a new lambda function that takes one argument `x`, our number to check. Recall, that a function can take *another function* as input and return a new function by overloading its arguments.
+    -   The function returned by f, is another lambda: this returns the concatenation of the results of calling `printer` with `x`, `3`, and `"fizz"`, and with `x`, `5`, and `"buzz"`.
+    -   We we then call `f` with `remainder_printer` as the argument, this will return a lambda that, as described above, will concatenate the fizz and buzz strings. The first step is done with `f(remainder_printer)`. This new **unnassigned** function is then immediately called with `x` via `f(remainder_printer)(x)`.
+    -   If the result of this operation is an empty string, we return `x` instead. The condition on the length of the string is checked with `nchar`.
+
+This could have been shortened of at least a couple of statements (try it yourself!). But this should have showcased how many things we can do with functions. Next week, we are going to use some of these concepts to build *the ultimate FizzBuzz program* (not underselling).
+
+Before doing that, however, we need to introduce the `map` and `reduce` operations.

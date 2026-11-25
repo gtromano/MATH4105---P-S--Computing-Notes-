@@ -1,0 +1,19 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Quarto render output and caches (publish with `quarto publish gh-pages`)
+/.quarto/
+/_book/
+**/*.quarto_ipynb
+
+# files written by the code chunks when the notes are rendered
+/data.csv
+/mtcars.csv
+/my_plot.png
+
+# OS / editor clutter
+.DS_Store
+*~

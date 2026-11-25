@@ -1,0 +1,55 @@
+# Preface {.unnumbered}
+
+These are the R programming notes for the computing component of MATH4105 Probability and Statistics.
+
+The module will introduce you to programming in R (with a bit of functional programming), and to handling and plotting data. Over the ten weeks, we'll cover:
+
+1.  Introduction to computing and a glorified calculator
+
+2.  Variables and saving to a file
+
+3.  Logic
+
+4.  Vectors
+
+5.  Functions
+
+6.  Loops
+
+7.  Functional programming I
+
+8.  Functional programming II
+
+9.  Data frames
+
+10. Plotting
+
+All contents are still subject to change.
+
+## Sources {.unnumbered}
+
+These notes are adapted from the first five chapters of the R programming notes for MATH245 Computational Mathematics (Lancaster University), <https://lumath245.github.io/>, written by Gaetano Romano.
+
+Those notes are heavily inspired from the materials of:
+
+-   Debbie Costain, Clement Lee, Chris Nemeth, Tom Palmer, Florian Pein, Gaetano Romano, Stuart Sharples.
+"Lancaster University MATH550/SCC.461 R Programming",
+https://www.lancaster.ac.uk/~romano/teaching/2324MATH550/
+
+Some of the structure of the notes, some example and exercises are from:
+
+-   Hadley Wickham: "Advanced R." 2nd Edition. https://adv-r.hadley.nz/index.html.
+
+-   Azalee Bostroem, Trevor Bekolay, and Valentina Staneva (eds):
+"Software Carpentry: Programming with Python."  Version 2016.06, June
+2016, https://github.com/swcarpentry/python-novice-inflammation,
+10.5281/zenodo.57492.
+
+-   Gabriel A. Devenyi (Ed.), Gerard Capes (Ed.), Colin Morris (Ed.), Will Pitchers (Ed.),
+Greg Wilson, Gerard Capes, Gabriel A. Devenyi, Christina Koch, Raniere Silva, Ashwin Srinath, … Vikram Chhatre.
+(2019, July). swcarpentry/shell-novice: Software Carpentry: the UNIX shell, June 2019 (Version v2019.06.1).
+Zenodo. http://doi.org/10.5281/zenodo.3266823
+
+## Acknowledgments {.unnumbered}
+
+The authors of the MATH245 notes would like to thank Estevão Batista do Prado, Giovanna de Lauri, Katie Howgate, Lydia Kakampakou, Rebecca Killick, David Leslie, Florian Pein, Ophélie Schaller, and Chris Sherlock. Their invaluable contributions, encompassing insightful suggestions, diligent error-checking, and thoughtful exercise design, have significantly enriched this module.

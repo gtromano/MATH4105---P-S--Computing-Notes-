@@ -1,0 +1,405 @@
+# Week 6: Loops {#sec-week6}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4, out.width = "70%", fig.align = "center")
+
+# from last week
+lbs_to_grams <- function(lbs) {
+  grams <- 453.5924 * lbs
+  return(grams)
+}
+```
+
+## State and For Loop {#sec-looping}
+
+Normally, if you have to run some operations on multiple objects, you
+would store these objects in a vector, and then work with the vector
+directly. This is what we've been doing in the past weeks, and what
+works for most of the times. For instance, let's say we have a vector
+called `measurements` in lbs and we want to convert all these
+measurements to grams. Then, we can simply take our function
+`lbs_to_grams` we made last week, and run it on the `measurements` vector:
+
+```{r}
+# Create a vector of measurements in lbs
+measurements <- c(1, 2, 3)
+
+# Convert measurements to grams
+lbs_to_grams(measurements)
+```
+
+This will run the function on each element of the vector
+**independently**.
+
+More formally: in the past weeks, we learned how to work with
+vectors and vectorised functions, designed to operate on whole vectors
+directly. Technically, we say that vectorised functions are trivially
+parallelizable because there's no dependency between elements (the value
+of an element of the output vector does not depend on any other
+element).
+
+However, *while you should use vectorised functions as much as you can*,
+they are not suitable for all programming tasks, particularly when the
+computation of an element depends on the previous ones, i.e., when there
+is a state involved.
+
+A state is a scenario where certain steps in your code must be executed
+in a specific order because the output of one step is the input to the
+next step. In these circumstances, we find an answer in **looping**.
+Loops allow us to execute a block of code multiple times, which is
+exactly what we want in these scenarios.
+
+The Fibonacci sequence is a classic example of a state. If you're not
+familiar with it, the Fibonacci sequence is a series of numbers in which
+each number is the sum of the two preceding ones, usually starting with
+0 and 1. The first 10 values in the series will be:
+
+| $r_{i}$ | $r_{0}$ | $r_{1}$ | $r_{2}$ | $r_{3}$ | $r_{4}$ | $r_{5}$ | $r_{6}$ | $r_{7}$ | $r_{8}$ | $r_{9}$ |
+|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+| Value   | 0       | 1       | 1       | 2       | 3       | 5       | 8       | 13      | 21      | 34      |
+
+: This table shows the first 10 numbers of the Fibonacci sequence,
+starting from $r_{0}$ to $r_{9}$.
+
+More formally, the Fibonacci sequence is defined by the recurrence
+relation:
+
+$$
+r_{i} = r_{i - 1} + r_{i - 2} \quad \text{for}\quad i > 2,
+$$
+
+with initial conditions $r_{1} = 0$ and $r_{2} = 1$.
+
+Well, unsurprisingly, in mathematics, you have already met the "for"
+statements! As in mathematics a "for" allows to build a relation, a
+"for" loop is a control flow statement that allows code to be executed
+repeatedly.
+
+Therefore, to generate the Fibonacci sequence using a "for" loop, we
+could use the following algorithm:
+
+1.  Start by defining the first two numbers in the sequence, 0 and 1.
+2.  For a given number of iterations, do the following:
+    -   Calculate the next number in the sequence as the sum of the
+        previous two numbers.
+    -   Update the previous two numbers to be the last number and the
+        newly calculated number.
+
+We will return to the Fibonacci example after having introduced the
+`for` loop syntax.
+
+### The syntax
+
+We can code a for loop as following.
+
+```{r}
+for (i in 1:10) {
+  print(i)
+}
+```
+
+In this code, to explain the syntax:
+
+-   `for (i in 1:10)` is the start of the for loop. The iterator `i`
+    goes from 1 to 10. `1:10` creates a vector: this is the sequence of
+    values we want to iterate over.
+-   `print(i)` is the code chunk that we want to repeat. In this case it
+    prints the current value of `i`.
+-   `i` is the object that stores our current index. It gets updated at
+    each step over the sequence of values for 1 to 10.
+-   The for loop ends when it has exhausted the sequence, i.e., when `i`
+    has taken all values from 1 to 10.
+
+We can also use the for loop to iterate over the elements of a vector
+directly, rather than their indices. For example, a for loop that prints
+the elements of a vector:
+
+```{r}
+vec <- c("apple", "banana", "cherry")
+for (fruit in vec) {
+  print(fruit)
+}
+```
+
+In this case, `fruit` is the iterator that gets updated at each step
+over the sequence with the current element of the sequence. The for loop
+ends when it has exhausted the sequence.
+
+Try to edit both code chunks above, by adding a new variable called
+`iter_counts`. Initialize this variable at 0, e.g. `iter_counts <- 0`,
+and update it in the cycle with `iter_counts <- iter_counts + 1`. Print
+it at the end: what's the value for the first cycle? And for the second?
+
+### Coding The Fibonacci sequence
+
+Having covered how to write a for cycle, we come back to our Fibonacci
+example. Differently from the loop above, in order to implement our
+algorithm, we will need to **update a variable** within our loop. In our
+case, this variable, is going to be a vector storing our Fibonacci
+sequence, called `fibonacci`. At iteration 1, the vector will be 2
+elements long (the first two number of the sequence), but as we go
+through the loop, we will be adding more and more elements to the
+vector.
+
+```{r}
+# Initialize the first two numbers in the sequence
+fibonacci <- c(0, 1)
+
+# Generate the next 18 numbers in the sequence
+for (i in 3:20) {
+  fibonacci[i] <- fibonacci[i - 1] + fibonacci[i - 2]
+  # alternatively
+  # fibonacci <- c(fibonacci, fibonacci[i - 1] + fibonacci[i - 2])
+}
+```
+
+In the code:
+
+-   `fibonacci <- c(0, 1)` initializes the first two numbers in the
+    Fibonacci sequence.
+-   `for (i in 3:20)` is the start of the for loop. The iterator `i`
+    goes from 3 to 20. This is the sequence we want to iterate over.
+-   `fibonacci[i] <- fibonacci[i - 1] + fibonacci[i - 2]` is the code
+    chunk that we want to repeat. It calculates the `i`th number in the
+    Fibonacci sequence as the sum of the two preceding numbers and
+    **appends it** to the `fibonacci` vector. Given that at iteration
+    `i` we have no element `i` in the vector yet (this is still `i-1`
+    long), R will automatically extend the vector of one extra element.
+    Alternatively, you can use the
+    `c(fibonacci, fibonacci[i - 1] + fibonacci[i - 2])` to concatenate
+    an extra vector (with one element) to the existing vector.
+
+Our vector, where we stored our results at every iteration, should be
+20 elements long, containing the sequence.
+
+```{r}
+# Print the Fibonacci sequence
+fibonacci
+```
+
+**Before you proceed** make sure you understand what's going on inside
+the for loop. Add extra `print` statements to understand what's
+happening at every iteration, e.g. try to add: `print(i)`,
+`print(fibonacci[i])` and `print(fibonacci[i-1])` before the
+computation, or `print(fibonacci)` after the computation has been done.
+`print` statements are extremely useful for debugging for cycles!
+
+#### Safer for loops
+
+The for loop above is straightforward and works fine for the specific
+task of computing the Fibonacci sequence alone. However, it could
+potentially lead to issues if you wanted to modify or extend the code.
+For example, if you wanted to change the calculation logic or use it in
+a different context, you would need to modify the loop itself. This
+could introduce errors and make the code harder to maintain.
+
+However, there is an approach that is generally safer and more robust:
+that of working with **functions within your loops**.
+
+Have a look at the code below:
+
+```{r}
+# define a function to update the Fibonacci sequence
+update_fibonacci <- function(R) {
+  n <- length(R)
+  r_t <- R[n] + R[n - 1]
+  return(c(R, r_t))
+}
+
+# define a function to compute the Fibonacci sequence
+compute_fibonacci <- function(n) {
+  # Initialize the first two numbers in the sequence
+  fibonacci <- c(0, 1)
+
+  # Generate the next n-2 numbers in the sequence
+  for (i in 3:n) 
+    fibonacci <- update_fibonacci(fibonacci)
+
+  return(fibonacci)
+}
+
+compute_fibonacci(20)
+```
+
+This solution is better on a lot of ways. The calculation logic of the
+Fibonacci sequence is encapsulated within its own function,
+`update_fibonacci`. Now, suppose you found a better method to deal with
+that, you'd only need to change that part (spoiler: you can, ask a GPT
+model if it has ways to improve on `update_fibonacci`).
+
+Also, the computation of the full Fibonacci sequence is encapsulated in
+its own function, `compute_fibonacci`! This makes the code more
+organized and less prone to errors due to variables defined elsewhere
+**as it does not touch global variables**.
+
+For this reason, you can easily **reuse** the `compute_fibonacci`
+function in other parts of your code or even in different programs! For
+instance, this function might turn out to be useful in the next
+exercise, where you'll have to call it with `n=10`.
+
+::: {.callout-tip title="Exercise 6.1"}
+Write now a new function `my_cusum` to compute the cumulative sum of a
+list of numbers, using a for loop. Use the function to calculate the
+cumulative sum of the first 10 elements of the Fibonacci sequence.
+
+The function should:
+
+-   Take as input a vector
+
+-   Initialize a new vector to store the cumulative sum
+
+-   Then, in a cycle, update this vector with the cumulative sum of the
+    elements of the input vector
+
+    -   The output vector should be of the same length of the input
+        vector
+
+    -   The first element of the output vector should be the same first
+        element of the input vector
+
+-   Using the code above, generate a Fibonacci sequence of 10 numbers
+
+-   Run the function `my_cusum(fibonacci)` to obtain the cumulative sum
+    of the first then numbers of the Fibonacci sequence.
+
+-   Compare the output of `my_cusum` with the built in function `cumsum`.
+:::
+
+## More about looping
+
+In this section we will be giving few extra details and concepts you
+should know about looping. If you got familiar with the `for` cycle
+above, they should be fairly straightforward to understand!
+
+### Nested loops
+
+Nested loops are useful when we have to repeat a block of code for each
+combination of elements from two or more sequences. This can be
+incredibly useful in many situations, such as when we want to perform an
+operation for each pair of elements in two lists or vectors.
+
+A simple example, for instance, could be a nested loop that prints the
+multiplication table from 1 to 4.
+
+```{r}
+for (i in 1:4) {
+  for (j in 1:4) {
+    print(paste(i, "x", j, "=", i*j))
+  }
+}
+```
+
+### While loops
+
+Similarly to for loops, we have the while loops. They allow us to repeat
+a block of code until a certain condition is met. This can be incredibly
+useful in many situations, such as when we want to perform an operation
+until a certain threshold is reached.
+
+We can see how a while loop works below:
+
+```{r}
+i <- 1
+while (i <= 10) {
+  print(i)
+  i <- i + 1
+}
+```
+
+In this code:
+
+-   `i <- 1` initializes the counter at 1.
+-   `while (i <= 10)` starts the while loop. The
+    condition `i <= 10` is what we check at each step. If it's true, we
+    execute the code chunk inside the loop.
+-   `print(i)` is the code chunk that we want to
+    repeat. It prints the current value of `i`.
+-   `i <- i + 1` is crucial. It updates `i` at each step,
+    ensuring that our condition will eventually be false. Without this
+    line, `i` would always be 1, the condition would always be true,
+    and the while loop would run indefinitely.
+-   The while loop ends when the condition `i <= 10` is no longer met,
+    i.e., when `i` is greater than 10.
+
+We are missing one last ingredient to looping! Break and next.
+
+### Break and next
+
+Break and next are control flow statements that can be used to
+alter the flow of a loop. They can be used when we want to stop a loop
+if a certain condition is met or skip an iteration if a certain
+condition is met.
+
+To see how they work, we write a loop that prints the numbers from 1 to
+10, but skips the number 5 and stops after the number 8.
+
+```{r}
+for (i in 1:10) {
+  if (i == 5) {
+    next  # Skip the rest of the iteration 
+          # and continue with the next iteration
+  }
+  if (i > 8) {
+    break  # Immediately terminate the loop
+  }
+  print(i)  # Print the current value of i
+}
+```
+
+Let's break it down:
+
+-   `if (i == 5) { next }` is
+    the next statement. If `i` is equal to 5, it skips the
+    rest of the loop and continue with the next iteration. 5 won't be
+    printed!
+-   `if (i > 8) { break }` is the break
+    statement. If `i` is greater than 8, it immediately terminates the
+    loop, regardless of the loop condition. As a result, we stop at 8,
+    and don't continue to up to 10. `break` could be an alternative
+    stopping condition to a while loop.
+
+Using `break` and `next` statements in loops
+can sometimes make the code harder to understand and debug, because they
+can lead to unexpected jumps in the control flow. This is especially
+true in more complex loops where it's not immediately clear when or if
+the loop will be prematurely terminated or skipped.
+
+Usually, there's always alternatives to `breaks`. Let's consider a
+simple example where we want to find the first number in a list that is
+divisible by a certain number. Using `break`:
+
+```{r}
+numbers <- c(15, 18, 21, 24, 27, 30)
+divisor <- 4
+for (num in numbers) {
+  if (num %% divisor == 0) {
+    print(paste(num, "is the first number divisible by", divisor))
+    break
+  }
+}
+```
+
+In this case, as soon as we find a number that meets our condition, we
+`break` out of the loop. However, if we want to avoid using `break`, we
+could rewrite the loop with a while to use a boolean flag that indicates
+whether we've found a suitable number:
+
+```{r}
+numbers <- c(15, 18, 21, 24, 27, 30)
+divisor <- 4
+found <- FALSE
+i <- 1
+while (!found && i <= length(numbers)) {
+  if (numbers[i] %% divisor == 0) {
+    print(paste(numbers[i], "is the first number divisible by", divisor))
+    found <- TRUE
+  }
+  i <- i + 1
+}
+```
+
+In this version, instead of breaking out of the loop, we use the `found`
+variable to keep track of whether we've found a number that meets our
+condition. If we have, we skip the rest of the loop iterations without
+explicitly using a `break` statement.

@@ -1,0 +1,309 @@
+# Week 10: Plotting {#sec-week10}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4, out.width = "70%", fig.align = "center")
+
+# last week's data file, in case this chapter is rendered on its own
+if (!file.exists("mtcars.csv")) readr::write_csv(datasets::mtcars, "mtcars.csv")
+```
+
+Before we start, make sure you have loaded the `tidyverse` and the `mtcars` data frame from last week, with the `vs` and `am` columns converted to factors:
+
+```{r}
+#| message: false
+library(tidyverse)
+
+mtcars <- read.csv("mtcars.csv") |> 
+  mutate(vs = factor(vs,
+                     labels = c("V-shaped", "straight")),
+         am = factor(am,
+                     labels = c("automatic", "manual")))
+```
+
+## Plotting with ggplot
+
+When we talk about plotting with ggplot, we're referring to a powerful tool for creating graphics in R.
+This tool is based on a concept known as the Grammar of Graphics.
+
+So, what is the Grammar of Graphics?
+Well, just like how grammar rules can help us construct sentences in a language, the Grammar of Graphics provides a structured framework for describing and building graphs.
+In other words, it's like a language for creating graphics, where **we translate data in visual elements**.
+
+This grammar was implemented in R through a package called ggplot2.
+The Grammar of Graphics allows us to create a wide variety of plots by breaking up graphs into semantic components, specifically **scales** and **layers**.
+
+-   **Scales** refer to the rules for mapping *variables* from our data to *aesthetics* (visual elements) like color, size, or position.
+    These are specified via the `aes` function.
+    For example, in a scatter plot of the car horsepower `hp` against miles per gallon `mpg` (from our `mtcars` dataset), the scale determines how the each car horsepower is translated into positions along the x-axis and how miles per gallon are translated into positions along the y-axis.
+    So to plot the `hp` against `mpg`, we will need to write `aes(x=hp, y=mpg)`.
+
+-   **Layers** are the actual data elements that we can see in the plot, like points, lines, or bars.
+    These are specifed in through functions starting with `geom_`.
+    In our scatter plot example, each point representing a car is a layer.
+    Some of the geometries will share the same aesthetics: for example, both the scatter plot and the line plot share the $x$ and the $y$ axis, however one represents data with points, the other with interconnected lines.
+
+![](images/chapter5/ggplot.jpg)
+
+By specifying these components, we can flexibly and systematically create a wide variety of plots.
+For instance, we could easily switch from a scatter plot to a line plot, or change the way data values are mapped to colors.
+This makes ggplot extremely powerful for data visualization.
+
+If this sounds complicated, it's really not in practice!
+`ggplot` is one of those things that it's easier done that said.
+Let's start with some basic plots to hopefully clear things a bit!
+
+### Basic Plots
+
+#### Plotting the distribution of a variable
+
+A histogram is a representation of *the distribution* of a single variable, hence the `aes()` will **only have the `x`.** The histogram layer is translated via the function `geom_histogram`.
+Let's create a histogram of `mpg` (miles per gallon).
+
+```{r}
+ggplot(mtcars, aes(x=mpg)) +
+  geom_histogram(binwidth=5)
+```
+
+Let's break down the syntax:
+
+-   `ggplot(mtcars, aes(x=mpg))`.
+    initializes a ggplot object.
+    `mtcars` is the data frame we're using we wish to get the data from, and aes(x=mpg) sets the aesthetic mappings, which define how variables in the data are mapped to visual properties of the plot.
+    In this case, we're mapping the mpg variable to the x-axis.
+
+-   `+`.
+    The plus operator is used to add layers to the plot.
+    You can add as many layers as you want to a ggplot by chaining them together with `+`.
+
+-   `geom_histogram(binwidth=5)`.
+    This adds a histogram layer to the plot.
+    The binwidth argument sets the width of the bins in the histogram.
+    Geometries can have different options!
+    Try to change the binwidth and see what happens.
+
+To solidify the concept of aesthetic mapping, let's see what happens by swapping the `x` for a `y` in our `aes` function:
+
+```{r}
+ggplot(mtcars, aes(y=mpg)) +
+  geom_histogram(binwidth=5)
+```
+
+You can see by how changing the axis aesthetic, the histogram was mirrored over the axis.
+Let's see what happens now, if we swap the `geom_histogram` layer for a `geom_boxplot`:
+
+```{r}
+ggplot(mtcars, aes(y=mpg)) +
+  geom_boxplot()
+```
+
+This will give us a complete different type of distribution plot, *the boxplot*!
+A boxplot is a very useful graphical representation of a variable's distribution based on a five-number summary: the minimum, first quartile (Q1), median, third quartile (Q3), and maximum.
+The box represents the interquartile range (IQR), containing the middle 50% of the data, with a line indicating the median.
+The whiskers extend from the box to the minimum and maximum values, excluding outliers, which are represented as individual points.
+Boxplots are useful for understanding data distribution, detecting outliers, and comparing data sets.
+The boxplot has a common aesthetic with the histogram: in fact, it's just a different way to represent a distribution!
+All we had to do was change the layer.
+
+Funny enough, in ggplot, if we want, and they share aeshtetics, we can stack layers on top of each other just by adding more.
+For instance:
+
+```{r}
+ggplot(mtcars, aes(y=mpg)) +
+  geom_boxplot() +
+  geom_density()
+```
+
+We have just added an estimate of our density to our boxplot/histogram!
+
+#### Plotting multiple dimensions
+
+A scatterplot uses two dimensions, allowing us to visualize the relationship between two variables.
+So, our aestetic, now gets another argument: we have now both the `x` and the `y`!
+Let's create a scatterplot of `mpg` against `hp` (horsepower), to replicate our initial example.
+
+```{r}
+ggplot(mtcars, aes(x=hp, y=mpg)) +
+  geom_point() # + theme_minimal()
+```
+
+Uncomment the `theme_minimal` to add an additional theme to our plot, and you will have recreated the plot at the beginning of the section.
+
+**Representing higher dimentions**.
+Now, the cool stuff is that we can introduce higher dimensions by mapping additional variables to other aesthetics like color (or the point shape).
+Let's color the points in our scatterplot based on the type of transmission (`am`).
+
+```{r}
+ggplot(mtcars, aes(x=hp, y=mpg, color=am)) +
+  geom_point()
+```
+
+We can see graphically now why the mean consumption in the automatic transmission was higher in the example before!
+You can see that it's separate.
+
+Note that we can add as many dimensions as our layer allows it.
+For instance, to throw the engine type into the mix, I can change the shape of my points:
+
+```{r}
+ggplot(mtcars, aes(x=hp, y=mpg, color=am, shape= vs)) +
+  geom_point()
+```
+
+Or again, maybe we want a different visualization completely!
+As I can change the shape of my points, I can change the linetype of my boxplots:
+
+```{r}
+ggplot(mtcars, aes(y=mpg, color=am, linetype = vs)) +
+  geom_boxplot()
+```
+
+### Advanced plots
+
+**This section is optional, however if you are feeling confident you should read it anyway as it shows how powerful ggplot can get. If you're overwelmed, feel free to skip at the exercise, and complete up to the medium level.**
+
+In ggplot you can change a bunch of graphical characteristics very easily by just adding things.
+This is a very functional way of thinking of a plot, where we can *concatenate* (again, function compositions!) multiple graphical elements!
+Few things you can easily change include:
+
+1.  **Themes**: By adding themes you can use different themes to change the overall appearance of your plot.
+    For example, `theme_minimal()` gives a minimal theme with no background grid.
+    Try `theme_bw()` for a different one.
+
+2.  **Title**: You can add or change the title of your plot by adding `ggtitle("Your Title")`.
+
+3.  **Labels**: You can change the axis labels by adding `labs(x = "X Label Name", y = "Y Label Name")`.
+
+4.  **Limits**: You can set the limits of your axes by adding `xlim(lower, upper)` and `ylim(lower, upper)`.
+
+Remember, you can concatenate all these things together one after the other in one single ggplot call:
+
+```{r}
+ggplot(mtcars, aes(x=hp, y=mpg, color=am)) +
+  geom_point() + 
+  ggtitle("Power Against Consumption") +
+  labs(x="Horse Power", y="Consumption (mpg)") +
+  xlim(0, 250) +
+  theme_bw()
+```
+
+#### Multiple Plots with Facets
+
+Faceting is a way to create multiple subplots at once based on an extra factor variable.
+This is a very clean way of representing several variables, as the subplots will share the relevant axes.
+For instance, let's show the relationship between miles per gallon (`mpg`) and horsepower (`hp`), transmission type (`am`) but separated by the highest gear (`gear`):
+
+```{r}
+ggplot(mtcars, aes(x=hp, y=mpg, color=am)) +
+  geom_point() + 
+  facet_wrap(~gear)
+```
+
+On your own, try what happens by adding the argument `nrow=3` to the `facet_wrap`, e.g. `facet_wrap(~gear, nrow=3)`.
+
+#### Few extra layers
+
+For completion, let's see and explore some extra layers we can have.
+
+```{r}
+# linegraph
+# great for continuous time variables
+ggplot(mtcars, aes(x=hp, y=disp, color=am)) +
+  geom_line()
+
+# recall we can always filter based on any type of 
+# variable, what we learned over the first half translates equally
+# to the second! And the plot adapts magically.
+ggplot(mtcars |> filter(am == "manual"),
+       aes(x=hp, y=disp)) +
+  geom_line()
+
+# barcharts
+# great for categorical variables
+ggplot(mtcars, aes(x=cyl, fill=am)) +
+  geom_bar()
+
+# we can store the plot in a variable and add more layers if 
+# needed 
+pt <- ggplot(mtcars, aes(x=cyl, fill=am)) +
+  geom_bar()
+
+pt + facet_wrap(~vs)
+```
+
+#### Saving and Exporting Plots
+
+You can save your plots to a file in R.
+To do so, you will first need to assign the plot to a variable.
+
+```{r}
+g <- ggplot(mtcars, aes(x=mpg, y=hp)) +
+  geom_point() +
+  theme_minimal()
+
+ggsave("my_plot.png", g, width=6, height=4)
+```
+
+This will save the scatter plot as a PNG file named "my_plot.png".
+You can change the filename to save it as a different type (like .jpg or .pdf) or to a different location as usual!.
+
+::: {.callout-tip title="Exercise 10.1: ggplots of periodic functions"}
+
+In this exercises we will be plotting few sine and cosine waves.
+This should combine both knowledge of creating a data frame, and ggplot.
+The exercise has various levels of completition, from a basic level where we will be plotting a sine function from 1 to 10, to an advance level where we will be displaying multiple periodic functions.
+
+**Basic.** Via ggplot, plot a sinusoidal function, $y = \sin(x)$, from 0 to 10:
+
+1.  You want to create a sequence of numbers, `x`, of at least 100 values ranging from 0 to 10.
+
+2.  You then want to run the sine function on this sequence to get the `y`
+
+3.  Store the results of this operation in a data frame
+
+4.  Plot a line using ggplot's `geom_line()`.
+
+**Medium.** Modify the code above to add the additional function $y=\cos(x)$.
+You should get something like:
+
+```{r}
+#| echo: false
+x = seq(0, 10, by=0.01)
+names = c("sin", "cos")
+funcs = c(sin, cos)
+freqs = c(1, 1)
+df_gen <- \(name, fx, fr) data.frame(x = x,
+                           y = fx(fr * x),
+                           freq = fr,
+                           func = name)
+db <- pmap(list(names, funcs, freqs), df_gen) |> reduce(bind_rows)
+ggplot(db) + aes(x=x, y=y, col=func) + geom_line()
+```
+
+-   The x-axis should range from 0 to 10, with a step size of 0.01.
+
+-   Use different colours for each curve (sine or cosine)
+
+-   How many columns should have your dataframe?
+
+**Advanced.** Using `ggplot`, write a program that generates the plot below:
+
+```{r}
+#| echo: false
+x = seq(0, 10, by=0.01)
+names = c("sin", "cos") |> rep(3)
+funcs = c(sin, cos) |> rep(3)
+freqs = c(.5, 1, 2) |> rep(each = 2)
+db <- pmap(list(names, funcs, freqs), df_gen) |> reduce(bind_rows)
+ggplot(db) + aes(x=x, y=y, col=func) + geom_line() + facet_grid(freq~.)
+```
+
+Each subplot should be comparing sines and cosines with different frequencies.
+The plot should show 6 sinusoidal functions:$$\sin\left(\frac{x}{2}\right), \sin(x), \sin(2x), \cos\left(\frac{x}{2}\right), \cos(x), \cos(2x)$$
+
+-   The plot should have three subplots, one for each frequency ($\frac{1}{2}$, 1, and 2).
+    Each subplot should contain both the sine and cosine functions, as above
+
+-   Avoid *computing everything by hand* (e.g. copy pasting the dataframe code 6 times) or `for` loop.
+    TIP: Use `map` to generate your dataframes and `reduce` to combine them.
+    Use lambda functions where necessary.
+:::

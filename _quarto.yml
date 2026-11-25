@@ -1,0 +1,24 @@
+project:
+  type: book
+
+book:
+  title: "MATH4105 - Probability and Statistics: Computing"
+  author: "Gaetano Romano"
+  date: "2026/2027"
+  chapters:
+    - index.qmd
+    - 01-week1.qmd
+    - 02-week2.qmd
+    - 03-week3.qmd
+    - 04-week4.qmd
+    - 05-week5.qmd
+    - 06-week6.qmd
+    - 07-week7.qmd
+    - 08-week8.qmd
+    - 09-week9.qmd
+    - 10-week10.qmd
+
+format:
+  html:
+    theme: cosmo
+    html-math-method: katex

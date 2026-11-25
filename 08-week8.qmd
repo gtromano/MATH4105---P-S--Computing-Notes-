@@ -1,0 +1,420 @@
+# Week 8: Functional Programming II {#sec-week8}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4, out.width = "70%", fig.align = "center")
+
+# from last week
+make_power <- function(exponent) {
+  pow <- \(x) x^exponent
+  return(pow)
+}
+```
+
+Last week we introduced lambda functions and function factories. This week we put them to work with the `map` and `reduce` operations, and we close with some linear algebra.
+
+## The map operation
+
+The `map` operation is a function that takes a function and a vector as input, and returns a vector. Each element of the output vector is the result of applying the input function to the corresponding element of the input vector:
+
+![](images/chapter4/map.png)
+
+This allows us to apply a function to each element of a vector without having to write a loop. We have already done this when running a function on a vector, however, as we are going to see in a moment, map is a much more general statement. In fact, there are many functions in R that are not *vectorized*, meaning they don't naturally handle vector inputs. If you try to apply a non-vectorized function directly to a vector, you might get a bug or unexpected results.
+
+Let's consider a simple function that squares a number. We will apply this function to a vector of numbers using the `map` operation:
+
+```{r}
+# import the purrr library
+library(purrr)
+# this is how we import libraries in R!
+
+# Define a function that squares a number using the factory from last week
+square <- make_power(2)
+
+# Create a vector of numbers
+numbers <- 1:5
+
+# Use the map function to apply the square function to the vector
+squares <- map_dbl(numbers, square)
+
+squares
+```
+
+In the above examples, we've defined a function `square` that squares its input using the `make_power` function. We then created a vector `numbers` with the numbers from `1` to `5`. We used the `map` function to apply `square` to each element of `numbers`, resulting in a new vector `squares` that contains the squares of the numbers.
+
+::: {.callout-note title="Note"}
+The `map` function is part of the `purrr` package, so you need to import it with `library(purrr)`; you can have this code at the start of the script. The `map` function in R takes as argument the vector first, and then the function. The `map` function in R returns a list by default. A list in R is similar to a vector, but unlike a vector, a list can contain elements of different types. This means a list can be a collection of numbers, vectors, matrices, characters, functions, potatoes, onions, parupzluplups and so on. The `map` function defaults to a list, as, *a priori*, does not know what the output of a function could be. If you want a vector as output, you should use the type-specific `map` functions like `map_lgl`, `map_int`, `map_dbl`, and `map_chr`. For this reason, above, we used the `map_dbl`, as we wanted a vector of double precision numbers. Try to swap the function `map_dbl` for `map_chr` and see what happens. Also, note that `map` is implemented natively in R using the `apply` family of functions, see `help(apply)` for more details. The code above would have been:
+
+```{r}
+squares = sapply(numbers, square)
+```
+
+Where now the function and the vector are swapped in the argument. Also, we are using `sapply` as this returns a vector, whilst the simple `apply` function returns a list.
+:::
+
+**Equivalent Shorter Statements**
+
+Of course, the advantage is that you can write very compact code with maps, lambdas and function factories! So far, I have been expanding lines upon lines, to make sure that everything is clear, however you could have done the above tasks with a one liner:
+
+```{r}
+squares <- map_dbl(1:5, make_power(2))
+squares
+```
+
+::: {.callout-tip title="Exercise 8.1"}
+1.  Create a vector of the first 15 natural numbers.
+2.  Run the `fizzbuzz_v10299384` function (from last week) on the vector above and see what happens. It should work, right? No?
+3.  Now, run `fizzbuzz_v10299384` with map on the same vector, and see the result.
+4.  Lastly, research the function factory `Vectorize`, try to vectorise `fizzbuzz_v10299384` and run it as you did in point 2. Did you fix the issue?
+:::
+
+### Map 2
+
+There's a lot of examples in cinema where the sequel is arguably better then the first one, like Shrek 2, Cars 2, Jaws 2, The second Star Wars trilogy, The Hangover 2, Bee Movie 2, Karate Kid 2... the list is endless!
+
+Well, even in programming `map2` is better then `map`. You might be in fact wondering: what's the point of having `map` when we already have vectorised functions? Well, `map2` is the answer. The `map2` operation is a function that takes two vectors and a function as input, and returns a vector. Each element of the output vector is the result of applying the input function to the corresponding elements of the input vectors. In a vectorized function, on the other hand, there's no straightforward way of passing two arguments to a function.
+
+Let's consider a simple function that adds two numbers. We will apply this function to two vectors using the `map2` operation:
+
+```{r}
+# Define a lambda that adds two numbers
+add <- \(x, y) x + y
+
+# Create two vectors of numbers
+numbers1 <- c(1, 2, 3)
+numbers2 <- c(10, 11, 12)
+
+# Use the map2 function to apply the add function to the vectors
+sums <- map2_dbl(numbers1, numbers2, add)
+
+sums
+```
+
+In the above examples, we've defined a function `add` that adds its two inputs. We then created two vectors `numbers1` and `numbers2`. We used the `map2` function to apply `add` to each pair of elements from `numbers1` and `numbers2`, resulting in a new vector `sums` that contains the sums of the numbers.
+
+**Shorter statements**. We can write the map2 statements above in a very compact way again:
+
+```{r}
+sums <- map2_dbl( c(1, 2, 3),  c(10, 11, 12), \(x, y) x+y)
+sums
+```
+
+::: {.callout-note title="Note"}
+`map2` is limited to two arguments, however in `purr`, we do have a `map` function that can take as many arguments as necessary: the `pmap` function. The `pmap` function has a slightly different notation, as it takes a list of vectors (or a list of lists) and a function as input, and returns a list. Each element of the output list is the result of applying the input function with the corresponding elements of the input vectors as arguments. Here's an example:
+
+```{r}
+# Define a function that adds two numbers
+add <- \(x, y) x + y
+
+# Create a list of two vectors of numbers
+numbers <- list(c(1, 2, 3), c(10, 11, 12))
+
+# Use the pmap function to apply the add function to the vectors
+sums <- pmap_dbl(numbers, add)
+
+sums
+```
+
+It's important to note that all vectors in the list passed to `pmap` should be the same length, as `pmap` will recycle shorter vectors to match the length of the longest vector, which can lead to unexpected results. If the vectors are not the same length, you should adjust them to be the same length before using `pmap`.
+:::
+
+## Reduce Operation
+
+The `reduce` operation is a function that takes a binary function (a function that takes two arguments) and a list or vector as input, and returns a single value. It works by applying the function to the first two elements of the list, then applying the function to the result and the next element, and so on, until it has processed all the elements of the list.
+
+This operation is called `reduce` because it reduces a list of values down to a single value. It's also known as `fold`, `accumulate`, `compress`, or `inject` in other programming languages.
+
+![The reduce operation.](images/chapter4/reduce.png){#fig-reduce width="265"}
+
+To give an example, let's use the `reduce` operation to compute the dot product of two vectors. We have seen this already in @sec-week4, however, this time, we will implement the function ourselves! We can compute this using the `map2` operation to multiply the components and the `reduce` operation to sum the results:
+
+```{r}
+# Define two vectors
+v1 <- c(1, 2, 3)
+v2 <- c(10, 11, 12)
+
+# Use the map2 function to multiply the components of the vectors
+products <- map2_dbl(v1, v2, `*`)
+
+# Use the reduce function to sum the products
+dot_product <- reduce(products, `+`)
+
+print(dot_product)
+```
+
+In the above examples, we've used the `map2` operation to multiply the components of two vectors, and the `reduce` operation to sum the results, computing the dot product of the vectors.
+
+::: {.callout-tip title="Exercise 8.2: Implement a Generic FizzBuzz Function"}
+
+Ok, this is going to be great. The ultimate FizzBuzz. The final boss. You are a mathematician, and mathematicians generalize things. In this exercise, you are asked to generalize FizzBuzz. Solve it all. You should write a function that takes three arguments: a vector of numbers, and a vector of primes, and a vector of phrases. The vectors of primes and phrases should be of the same length, not necessarily the same length of the vector of numbers. The function should return a vector of the same length as the input vector of numbers. Each element of the output vector should be obtained by replacing each number in the input vector with the corresponding phrase if the number is divisible by the corresponding prime. If a number is divisible by more than one prime, the complete phrase should be formed by concatenating the phrases. If a number is not divisible by any of the primes, the number itself should be returned as a string.
+
+For example, the simple FizzBuzz, should be, then, obtained via:
+
+```{r}
+#| eval: false
+generic_fizzbuzz(1:15, c(3, 5),  c("Fizz", "Buzz"))
+```
+
+Here's the function signature in R to get you started:
+
+```{r}
+#| eval: false
+generic_fizzbuzz <- function(x, primes, phrases) {
+  # Your code here
+}
+```
+
+As a test case, consider the following call to your function:
+
+```{r}
+#| eval: false
+generic_fizzbuzz(1:15, c(2, 3, 5, 7),  c("Skibbidi", "Fizz", "Buzz", "Yo"))
+```
+
+:::
+
+## State in Functional Programming
+
+The `reduce` operation is a way of performing a *recursion* operation in functional programming. It applies a binary function to the first two elements of a list, then applies the function to the result and the next element, and so on, until it has processed all the elements of the list. This is essentially a function concatenation on the result of a previous iteration. Go and have a better look at @fig-reduce!
+
+This brings us to the concept of recursion, which is a method where the solution to a problem depends on solutions to smaller instances of the same problem. In functional programming, recursion is often used as a way to deal with **state**.
+
+Let's illustrate how the recursion works with the same Fibonacci series example recursion. We can define a function called $f$ that:
+
+$$
+    f(n)= 
+\begin{cases}
+    n,& \text{if } n \leq 1\\
+    f(n-1) + f(n-2),              & \text{otherwise}
+\end{cases}
+$$ This function, for a given $n$, will return the corresponding $r_n$ value of the Fibonacci sequence (see @sec-week6).
+
+Now, the cool thing is: it is possible to write this exact statement as a program too! Have a look at the code below:
+
+```{r}
+# Define a recursive function to compute the Fibonacci series
+fibonacci <- function(n) {
+  if (n <= 1) 
+    return(n)
+   else 
+    return(fibonacci(n - 1) + fibonacci(n - 2))
+}
+
+# Print the first 10 numbers of the Fibonacci series
+map_dbl(0:9, fibonacci)
+```
+
+In the above examples, we've defined a recursive function `fibonacci` that computes the Fibonacci series. We then used this function compute Fibonacci series: recall that the `fibonacci` function only returns the $n^{th}$ element of the series, so to get the first 10 numbers we need a map statement.
+
+However, it's important to note that while recursion is a powerful concept, it can be impractical in practice due to its high computational complexity and the risk of running out of memory for large inputs. Most of the tasks in functional programming are either solved via `map` and `reduce` operations or, eventually, through for loops.
+
+`map` and `reduce` are generally more efficient, safer, and can handle larger inputs. **For this reason, my friends, this is the last time we will be seeing recursions in this module**. Brief but intense.
+
+::: {.callout-tip title="Exercise 8.3: Fixing GPT Shenanigans"}
+
+Welcome to the future! As of January 2023, the most advanced Generative Pre-trained Transformer (like GPT-4) is about as skilled as a newbie coder.
+
+In your journey, you’ll definitely cross paths with these models if you haven't already. They’re cool, they’re trendy, everyone is talking about them, and they're putting at risk half of the desk-job market. **But remember, they’re not flawless.**
+
+To show you what I mean, I challenged GPT-4 to code the Fibonacci sequence using a reduce statement. Check out the R solution it came up with below. I copied the script without modifications:
+```{r}
+#| eval: false
+library(purrr)
+
+# Define a function to compute the next number in the Fibonacci series
+next_number <- function(prev_numbers) {
+  sum(tail(prev_numbers, 2))
+}
+
+# Compute the Fibonacci series up to a given length
+fibonacci_series <- function(length) {
+  initial <- c(0, 1)
+  fib_sequence <- reduce(rep(0, length - 2), .init = initial, .f = next_number)
+  return(fib_sequence)
+}
+
+# Print the first 10 numbers of the Fibonacci series
+print(fibonacci_series(10))
+```
+
+**You can see it is clearly broken**. Imagine you’re now in the hot seat, interviewing for a top-tier IT company. They slide this code across the table and ask you to either debug the AI’s solution or come up with a better one. Could you rise to the challenge and secure the job?
+:::
+
+## Doing Linear Algebra
+
+### Building Matrices
+
+In the previous chapters, we have covered some basics on how to perform operations on one-dimensional vectors, and the dot product. Now, we are going to extend our understanding to two dimensions with **matrices**.
+
+A **matrix** is a mathematical term for a two-dimensional array of numbers, while a vector is a one-dimensional array. In other words, you can think of a matrix as a homogeneous vector of vectors of doubles.
+
+Let's see how to create a 4x4 matrix in R:
+
+```{r}
+# Create a 4x4 matrix in R
+matrix_by_row <- matrix(1:16, nrow=4, ncol=4, byrow = TRUE)
+matrix_by_row
+```
+
+In the above examples, we've created a 4x4 matrix filled by rows. You can also fill the matrix by columns by setting `byrow = FALSE`.
+
+Additionally, you can create a matrix by binding vectors together. In R, you can use `cbind()` to bind vectors as columns or `rbind()` to bind vectors as rows:
+
+```{r}
+# Create a matrix by binding vectors in R
+v1 <- c(1, 2, 3, 4)
+v2 <- c(5, 6, 7, 8)
+v3 <- c(9, 10, 11, 12)
+v4 <- c(13, 14, 15, 16)
+
+# Bind vectors as columns
+matrix_by_col <- cbind(v1, v2, v3, v4)
+matrix_by_col
+```
+
+In the above examples, we've created a 4x4 matrix by binding four vectors as columns. You can also bind vectors as rows by using `rbind()`.
+
+Now, let's illustrate the transpose operation. Recall that the transpose of a matrix is obtained by flipping it over its diagonal. This switches the row and column indices of each element. In R, you can use the `t()` function to transpose a matrix.
+
+Let's compare the matrices created above with their transposes:
+
+```{r}
+# Transpose the matrix in R
+t(matrix_by_row)
+
+# comparing the elements of the transposed
+# matrix by row with that filled by columns
+t(matrix_by_row) == matrix_by_col
+```
+
+As you can see, unsurprisingly, the transpose of the filled by row has all elements equals to the one filled by column.
+
+### Matrix Operations
+
+As with vectors, we can do operations with matrices. We'll start by creating a simple 3x3 matrix, and a 3x1 vector.
+
+```{r}
+# Define a 3x3 matrix in R
+A <- matrix(c(1:9), nrow=3, ncol=3)
+
+# Define a 3x1 vector in R
+v <- c(1, 2, 3)
+```
+
+Now, as with vectors in @sec-week4, R will be able to handle both:
+
+1.  **Element-wise Operations**: These operations are performed on corresponding elements of matrices. This is simply done by calling a given function on a matrix. There's few examples below, including element-wise multiplication, also known as the Hadamard product.
+
+2.  **Matrix Multiplication**: Remember, the dimensions of the matrices must be compatible for these operations to be valid: when we multiply two matrices, the number of columns in the first matrix should be equal to the number of rows in the second matrix. If they're not, you'll get an error. The resulting matrix has each element as the dot product of the corresponding row and column from the input matrices.
+
+Let's see these operations in action:
+
+```{r}
+# Matrix addition
+A + A
+
+# Element-wise multiplication
+A * A
+
+# Squaring all elements (equivalent to above)
+A^2
+
+# Matrix multiplication
+A %*% A
+
+# Matrix-vector multiplication
+A %*% v
+```
+
+#### Inversion, Eigenvalues and Eigenvectors
+
+For this section, we'll reuse the matrix `A` from the previous examples. The rank of A, is, however, 2, as the third column is the sum of the first and second columns. This is going to be cool as it's going to show us what happens on a computer when a matrix that does not have a unique inverse. Of course, as a counter example, we need to introduce a new full rank matrix `B` which will have a unique inverse:
+
+```{r}
+# Define a full rank matrix
+B <- matrix(c(1, 2, 3, 4, 5, 6, 1, 4, 3), nrow=3, byrow=T)
+B
+```
+
+Now, let's compute the determinant of our matrices `A` and `B`:
+
+```{r}
+# Compute the determinant of A and B
+det(A)
+det(B)
+```
+
+As you can see, the determinant of a full-rank matrix is non-zero, while the determinant of a non-full rank matrix is zero.
+
+Next, let's compute the inverse of our matrices. Remember, only full-rank matrices have an inverse:
+
+```{r}
+#| error: true
+#| R.options:
+#|   width: 50
+# Compute the inverse of A
+solve(A)
+# Compute the inverse of B
+solve(B)
+solve(B) %*% B
+```
+
+Finally, let's compute the eigenvalues and eigenvectors of our matrices `A` and `B`. The eigenvalues and eigenvectors provide important insights into the properties of the matrix:
+
+```{r}
+# Compute the eigenvalues and eigenvectors of A and B in R
+eigen(A)
+eigen(B)
+```
+
+**In R**, the `eigen()` function returns a list containing two components: `values` and `vectors`, which represent the eigenvalues and eigenvectors, respectively. Those are stored in a list (we have seen this earlier). You can access the elements of a list using the `$` operator. For example, if `result` is the output of `eigen(B)`, e.g. `result <- eigen(B)` you can access the eigenvalues with `result$values` and the eigenvectors with `result$vectors`. Alternatively, you can access the first element of a list via `result[[1]]` and the second via `result[[2]]`.
+
+::: {.callout-tip title="Exercise 8.4: Implementing a Linear Model Solver"}
+
+In this exercise, we will implement a linear model solver from scratch. This will help you understand the underlying mathematics of linear regression and how it can be implemented in code.
+
+A linear model is a mathematical model that assumes a linear relationship between the input variables ($X$) and the single output variable ($y$). More specifically, that y can be calculated from a linear combination of the input variables ($X$). When there is a single input variable, the method is referred to as simple linear regression.
+
+The general form of this model is:
+
+$$y = X\beta + \epsilon$$
+
+where:
+
+-   $y$ is the output variable.
+
+-   $X$ is the input variable.
+
+-   $\beta$ is the vector of coefficients.
+
+-   $\epsilon$ is the error term.
+
+The coefficients of the linear model can be estimated using the formula for $\hat{\beta}$:
+
+$$\hat{\beta} = (X^T X)^{-1} X^T y$$
+
+1.  Write some code to create the matrix and vector
+
+$$
+X = \begin{bmatrix}
+1 & 2 \\
+1 & 3 \\
+1 & 4 \\
+1 & 5 \\
+\end{bmatrix},\
+y = \begin{bmatrix}
+2 \\
+3 \\
+4 \\
+5 \\
+\end{bmatrix}.
+$$
+
+2.  Using the formula above, estimate the coefficients $\hat{\beta}$.
+:::
+
+## An end note to this chapter
+
+R is a multi-paradigm language. This means that it has functional programming features, such as those we saw over the past two weeks, as well as **object oriented programming** features (R, in particular, supports even *multiple dispatch*). We have covered functional programming as this is a scientific computing module, but we won't cover the object oriented paradigm. I heavily encourage you to research about it in your own time, in particular if you enjoy programming. Those are all concepts that gravitate around how we define objects on a computer, and how these objects should interact with functions. It can get pretty abstract really quickly, and there's no true solution on which one is the best paradigm -- I personally like a blend of both. And to this date, I still have intense arguments with colleagues about what's the best way of translating something into code, particularly mathematical concepts. For your learning journey, R, being a slab of several programming paradigms, it's a great playground to test and compare these concepts in practice. Recall it was created from a 1970s programming language, and was modernized at least 3 times, to include 3 implementations of object oriented programming and several functional programming features. You could say I have a love/hate relationship with R...
+
+![](images/chapter4/Rprog.png)

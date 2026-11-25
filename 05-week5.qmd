@@ -1,0 +1,389 @@
+# Week 5: Functions {#sec-week5}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(fig.width = 6, fig.height = 4, out.width = "70%", fig.align = "center")
+```
+
+Functions in mathematics, is an assignment of an element from a set to a
+different set. Here we give a more "practical" definition.
+
+In the realm of programming, a function is a reusable piece of code that
+performs a specific task. Think of it as a mini-program within your
+program, a tool you create to do a job so you don't have to. And as a
+program does, you give it an input, it will do some voudou magic, and it
+will spit an output.
+
+![](images/chapter3/dark_magic.png)
+
+What's the point of a function you might ask? Well, in programming, we
+use functions when we have tasks that must be performed again and again.
+When we notice a repetitive task occurring, it is a good idea to write a
+function that performs this task. If you find yourself copying and
+pasting the same piece of code more than three times, it's time to stop
+and think: "Should I write a function for this?" Remember, in the world
+of coding, being lazy is often a good thing! We aim for efficiency, not
+repetitive strain injury.
+
+![](images/chapter3/homer.jpg){width="366"}
+
+Imagine if every time you need to compute the square root, you need to
+write the code to compute the square root over and over again. Well, but
+in practice, you don't have to! There's *a function* that does the job
+for you already: `sqrt` In fact, it won't come as a surprise that we've
+already encountered many functions in the past weeks. For instance:
+
+-   Mathematical functions like `sqrt()` or `sin()`.
+-   Functions like `c()` to create vectors.
+-   Functions like `length()` to get
+    information about our data structures.
+
+Again, each function I mentioned, has an input, and an output: `sqrt`
+takes a number as input and returns the square root of such number,
+`length` takes a whole vector as input, and returns the length of
+it...
+
+Another incredibly useful function is the `help()` function. This function takes a **function** as an input,
+and provides us with information said function as output! For example:
+
+```{r}
+#| eval: false
+help(sqrt)
+```
+
+Whenever you will meet a **built-in** function, or a function from a
+**documented external library** you can call the help on the function to
+have an explanation about it! Documentation is a requirement in R
+libraries, so pretty much all the functions you will meet are
+documented!
+
+## Writing new functions
+
+The real power of functions comes when we start creating our own. We can
+write new functions that perform specific tasks, tailored to our needs.
+This allows us to do more complex, interesting, and fun things with our
+code. So let's dive in and learn how to create our own functions! We can
+wrap our code in a function, and every time the function is called, this
+code is run. This is incredibly useful for tasks we need to perform
+multiple times. Let's build for example a simple function that converts
+pounds (lbs) to grams (g).
+
+Mathematically, this is simply done by the formula: $$
+g = 453.5924 * lbs
+$$
+
+In **R**, we define a function using the `function()` command. The
+arguments of the function are placed within the parentheses. Here's how
+we can create a function in R:
+
+```{r}
+lbs_to_grams <- function(lbs) {
+  grams <- 453.5924 * lbs
+  return(grams)
+}
+```
+
+In this function, `lbs` is the input (or argument), and the function
+returns the equivalent weight in grams. In R, we create a new function
+with the `function` statement, and then we assign it to a variable,
+which is going to be containing our function. The `return()` statement
+is used to specify the result that the function should output.
+
+Now, once we have made the new function, we can call it with:
+
+```{r}
+lbs_to_grams(lbs=2)
+lbs_to_grams(lbs=3)
+
+# when calling we can also omit 
+# the argument name for brevity
+lbs_to_grams(3)
+```
+
+By creating functions like these, we can make our code more efficient
+and easier to read. Plus, it saves us from having to remember the
+conversion rate each time we want to convert pounds to grams!
+
+The name of the function `lbs_to_grams` and its argument `lbs` are just
+names that I chose. There are a few guidelines that could be useful when
+naming functions:
+
+-   Names should be lowercase.
+
+-   Use an underscore, \_, to separate words within a name.
+
+-   Strive for names that are concise and meaningful (this is not
+    easy!).
+
+-   Avoid existing function names in R, such as `length()`.
+
+Also, you might have noticed we made a variable within the function
+code, `grams`. But what does it mean to have variables within functions?
+The variables used inside a function are local to that function. Think
+of your function as a guarded sandbox, where no child leaves unless you
+specifically tell them to. This sandbox is called and *enviroment*.
+Let's cover this concept formally!
+
+### Enviroments
+
+In programming, an environment refers to a structure that holds
+variables. When you create a variable in a program, the environment is
+where this variable lives. The environment keeps track of the variable's
+name and its current value.
+
+There are two types of environments: global and local.
+
+-   The **global environment** is the default environment where your
+    variables live unless you specify otherwise. When you create a
+    variable at the top level of your script, it's stored in the global
+    environment.
+
+-   A **local environment** is created when you call a function. Each
+    time a function is called, a new local environment is created for
+    that function call. This environment holds the variables that are
+    created within the function. These variables are only accessible
+    within the function call and cease to exist once the function call
+    is over.
+
+Let's consider the `lbs_to_grams` function we made:
+
+```{r}
+#| error: true
+lbs_to_grams <- function(lbs) {
+  grams = 453.5924 * lbs
+  return(grams)
+}
+
+# Create a variable in the global environment
+glo_grams <- 2
+
+# Try to access the local variable "grams"
+print(grams)
+# Try to access the global variable "glo_grams"
+print(glo_grams)
+```
+
+In these functions, `lbs` and `grams` are variables in the local
+environment of the function. They are created when the function is
+called and cease to exist when the function call is over. If you try to
+access `grams` outside of the function, you'll get an error because
+`grams` is not in the global environment.
+
+On the other hand, `glo_grams` is in the global environment because it's
+created at the top level of the script, not within a function. You can
+access `glo_grams` anywhere in your script **even within a function**.
+
+This distinction between global and local variables helps keep our code
+clean and reduces the chance of errors. It ensures that the function
+does its job without interfering with the rest of our script! However,
+it can be prone to errors too. Say for instance, I make a typo in the
+argument name of my function above, and, for whatever reason I created a
+lbs variable in the global... Like for instance:
+
+```{r}
+#| error: true
+# I specified in the global lbs at some point 
+lbs <- 3
+
+# and here I made a typo!
+#                            V
+bug_lbs_to_grams <- function(lb) {
+  grams = 453.5924 * lbs
+  return(grams)
+}
+
+# Then, no matter what I call, I will always get the same result! 
+# e.g.: 453.5924 * 3 
+bug_lbs_to_grams(2)
+bug_lbs_to_grams(10)
+bug_lbs_to_grams(42)
+```
+
+What happened above, is that I pass down as an input the `lb` argument
+(without the s) *but this is nowhere used in the function* as inside the
+code, at `grams = 453.5924 * lbs` I call the `lbs`. Now since the
+compiler can't find any `lbs` within the local enviroment, it will just
+assume that this is the `lbs` I specified in the global. Hence, no
+matter what I feed to the function, it will return the evaluation with
+the global `lbs`. **For this reason try not to name the variables inside
+your functions as those outside it, in the rest of your script**. What
+happens if I do name a local variable and global variable in the same
+way? Well, in this case, the function will use the local `lbs` variable,
+and the global will use the global `lbs` variable **but this is still
+risky and prone to bugs**.
+
+```{r}
+#| error: true
+# global lbs
+lbs <- 3
+
+# but this does not affect the "lbs" of the function argument
+lbs_to_grams(2)
+lbs_to_grams(10)
+lbs_to_grams(42)
+```
+
+For those who are newer to programming, don't worry if the idea of
+dealing with bugs and errors seems daunting. One of the most effective
+ways to understand what's happening in your code is to use `print`
+statements. If you were confused by this section, try to add those
+`print` statements to display the value of variables `lbs` and `grams`
+within the functions above! In fact, by strategically placing print
+statements in your code, you can see the values of variables at
+different points in your program's execution. This can help you
+understand how your code is working and where potential issues might be.
+As you gain more experience and confidence, you'll naturally start to
+develop more advanced strategies for managing and resolving bugs in your
+code. Remember, everyone was a beginner once, and every expert has made
+plenty of mistakes along the way. So don't be discouraged by bugs in
+your code - they're just opportunities to learn and improve!
+
+::: {.callout-note title="Note for the more experienced users"}
+It's worth noting that
+debugging tools can be incredibly helpful for identifying and resolving
+issues in your code. A debugger is a program that helps you inspect
+what's happening in your program while it's running. It allows you to
+pause your program, inspect the values of variables in a given
+environment at any point in time, and step through your code line by
+line. This can be particularly useful for identifying issues like the
+one we've discussed above. RStudio includes a built-in debugger that can
+be a great help in these situations. You can learn more about debugging
+in RStudio [in this
+guide](https://support.posit.co/hc/en-us/articles/205612627-Debugging-with-the-RStudio-IDE).
+:::
+
+### Multiple arguments
+
+Say we want now to convert pounds to milliliters. To convert from mass
+to volume, we will need an additional information, the specific mass. In
+physics, the specific mass (also known as the volumetric mass density)
+of a substance is the mass per unit volume.
+
+Fortunately for us, functions can take multiple arguments, allowing us
+to give more elements to the local environment of the function. This
+means we can customize the function's behavior based on these inputs.
+Let's see how we can add more arguments to a function.
+
+We'll create a new function to convert pounds to milliliters. This
+function will take a second argument: `specific_mass`. We'll use the
+function **we created earlier** to convert pounds to grams, and then,
+using the `specific_mass`, we'll convert grams to liters.
+
+Here's how we can do this in R:
+
+```{r}
+lbs_to_ml <- function(lbs, specific_mass) {
+  grams <- lbs_to_grams(lbs)
+  ml <- grams / specific_mass
+  return(ml)
+}
+
+# Specific mass of water and oil
+water_mass = 1
+oil_mass = 0.92
+
+# Convert 2 lbs of water and oil to ml
+lbs_to_ml(2, water_mass)
+lbs_to_ml(2, oil_mass)
+```
+
+To run the functions we just made:
+
+```{r}
+# Specific mass of water and oil
+water_mass = 1
+oil_mass = 0.92
+
+# Convert 2 lbs of water and oil to ml
+lbs_to_ml(2, specific_mass=water_mass)
+lbs_to_ml(2, specific_mass=oil_mass)
+```
+
+Let's say that 90% of the time when we are doing these calculations,
+they are relative to using water. Then, to be more efficient, rather
+than continuously having to give the mass of water, we could set the
+arguments to have these as default values.
+
+This is where default arguments in functions come into play. They are
+incredibly useful as they allow us (and any potential future user) to
+make certain parameters optional. This makes the function easier to use
+and the the code more readable in general!
+
+Here's how we can do this in R:
+
+```{r}
+lbs_to_ml <- function(lbs, specific_weight = 1) {
+  grams <- lbs_to_grams(lbs)
+  ml <- grams / specific_weight
+  return(ml)
+}
+
+# Convert 2 lbs of water to ml (default behavior)
+lbs_to_ml(2)
+
+# Convert 2 lbs of oil to ml (specific behavior)
+lbs_to_ml(2, 0.92)
+```
+
+As you can see, default arguments make our function more flexible and
+easier to use. They allow the function to handle a wider range of
+scenarios while keeping the code clean and readable.
+
+::: {.callout-tip title="Exercise 5.1: Cups to grams converter"}
+
+So I once watched this movie with a small rat chef named Remy. Like it's
+a very popular one, but I can't say the title for copyright reasons.
+Anyway, let's say that one day, Remy decides to leave his home in France
+and set sail for the culinary world of the United States.
+
+But as soon as Remy gets onto American soil, and he starts to explore
+American recipes, he encounters a problem. All the measurements are in
+cups! Back in France, he was used to grams and liters. "Mon Dieu!" he
+exclaimed, "How am I supposed to cook with these cup measurements?"
+[Imagine this phrase with a French accent].
+
+![](images/chapter3/chef.jpeg){width="292"}
+
+But Remy is not a rat to be easily defeated: To make his life easier, he
+decides to hire a programmer on Fiverr to convert cups to grams. You are
+that programmer.
+
+As we did with the functions we created before, you should:
+
+1.  Create a new function `cups_to_ml` that takes as input the number of
+    cups and returns as output the corresponding value in milliliters.
+    Use the relation $$
+    ml = 236.588 * cps
+    $$
+2.  Create a new function called `ml_to_grams`. This function, as above,
+    will need the specific weight, but now the relation is given by the
+    inverse: $$
+    g = ml * \rho,
+    $$ where $\rho$ is the specific weight.
+3.  Create a last function called `cups_to_grams`. This function should:
+    i.  Take as input two arguments: the number of cups, and a string
+        that specifies an ingredient, e.g. `"flour"` or `"water"`.
+        Default this second argument to `water`.
+
+    ii. Convert the amount of cups in milliliters using the function
+        `cups_to_ml`.
+
+    iii. With an if-else if-else statement, it should check the argument
+         `ingredient`, and set a `specific_weight` variable based on the
+         ingredient. You can find the values in the table below:
+
+         | Ingredient | Specific Weight (g/ml) |
+         |:-----------|:-----------------------|
+         | water      | 1                      |
+         | flour      | 0.53                   |
+         | oil        | 0.92                   |
+         | oat Milk   | 1.03                   |
+
+    iv. Call the `ml_to_grams` function with the relative ml and
+        specific weight computed above, and return the result.
+4.  Run the function to convert the following:
+    i.  2 cups of water
+    ii. Half a cup of oil
+    iii. 3 cups of oat milk
+    iv. 2 cups of flour plus one cup of water
+:::
