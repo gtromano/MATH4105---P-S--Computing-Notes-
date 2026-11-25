@@ -356,18 +356,7 @@ if (x > 0) {
 
 Concerning syntax, e.g. the way we write the code:
 
--   To enclose the condition that is checked by the if statement, e.g.
-    where your logic expression goes (e.g. the block of code that
-    evaluates either to `TRUE` or `FALSE):`
-
-    -   R uses an `if` followed by parentheses `()`, where the condition
-        goes
-
--   To denote the block of code to execute if the condition is true:
-
-    -   R uses curly braces `{}` to enclose the block of code that is
-        executed if the condition is true. All code that is relative to
-        the if condition needs to be within these brackets
+![](images/chapter2/annot_if.svg){fig-alt="The if statement above with two parts boxed: the condition in parentheses after if (1), and the curly braces enclosing the code to run (2)."}
 
 The if statement only executes the block of code if the
 condition is true, and does nothing otherwise. This means, that if the

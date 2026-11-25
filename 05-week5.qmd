@@ -81,11 +81,7 @@ lbs_to_grams <- function(lbs) {
 }
 ```
 
-In this function, `lbs` is the input (or argument), and the function
-returns the equivalent weight in grams. In R, we create a new function
-with the `function` statement, and then we assign it to a variable,
-which is going to be containing our function. The `return()` statement
-is used to specify the result that the function should output.
+![](images/chapter3/annot_function.svg){fig-alt="The lbs_to_grams function above with three parts boxed: the name it is assigned to (1), the function statement with its argument lbs (2), and return (3)."}
 
 Now, once we have made the new function, we can call it with:
 

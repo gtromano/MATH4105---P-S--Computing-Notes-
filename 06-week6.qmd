@@ -101,15 +101,7 @@ for (i in 1:10) {
 
 In this code, to explain the syntax:
 
--   `for (i in 1:10)` is the start of the for loop. The iterator `i`
-    goes from 1 to 10. `1:10` creates a vector: this is the sequence of
-    values we want to iterate over.
--   `print(i)` is the code chunk that we want to repeat. In this case it
-    prints the current value of `i`.
--   `i` is the object that stores our current index. It gets updated at
-    each step over the sequence of values for 1 to 10.
--   The for loop ends when it has exhausted the sequence, i.e., when `i`
-    has taken all values from 1 to 10.
+![](images/chapter3/annot_for.svg){fig-alt="The for loop above with four parts boxed: the start of the loop (1), the iterator i (2), the code to repeat (3), and the whole block in curly braces, which restarts from the top once we reach its end (4)."}
 
 We can also use the for loop to iterate over the elements of a vector
 directly, rather than their indices. For example, a for loop that prints
@@ -156,19 +148,7 @@ for (i in 3:20) {
 
 In the code:
 
--   `fibonacci <- c(0, 1)` initializes the first two numbers in the
-    Fibonacci sequence.
--   `for (i in 3:20)` is the start of the for loop. The iterator `i`
-    goes from 3 to 20. This is the sequence we want to iterate over.
--   `fibonacci[i] <- fibonacci[i - 1] + fibonacci[i - 2]` is the code
-    chunk that we want to repeat. It calculates the `i`th number in the
-    Fibonacci sequence as the sum of the two preceding numbers and
-    **appends it** to the `fibonacci` vector. Given that at iteration
-    `i` we have no element `i` in the vector yet (this is still `i-1`
-    long), R will automatically extend the vector of one extra element.
-    Alternatively, you can use the
-    `c(fibonacci, fibonacci[i - 1] + fibonacci[i - 2])` to concatenate
-    an extra vector (with one element) to the existing vector.
+![](images/chapter3/annot_fibonacci.svg){fig-alt="The Fibonacci loop above with four parts boxed: the first two numbers (1), the start of the loop (2), the line computing each new number (3), and the commented alternative with c() (4)."}
 
 Our vector, where we stored our results at every iteration, should be
 20 elements long, containing the sequence.
@@ -309,18 +289,7 @@ while (i <= 10) {
 
 In this code:
 
--   `i <- 1` initializes the counter at 1.
--   `while (i <= 10)` starts the while loop. The
-    condition `i <= 10` is what we check at each step. If it's true, we
-    execute the code chunk inside the loop.
--   `print(i)` is the code chunk that we want to
-    repeat. It prints the current value of `i`.
--   `i <- i + 1` is crucial. It updates `i` at each step,
-    ensuring that our condition will eventually be false. Without this
-    line, `i` would always be 1, the condition would always be true,
-    and the while loop would run indefinitely.
--   The while loop ends when the condition `i <= 10` is no longer met,
-    i.e., when `i` is greater than 10.
+![](images/chapter3/annot_while.svg){fig-alt="The while loop above with five parts boxed: the counter set to 1 (1), the condition (2), the code to repeat (3), the update of the counter (4), and the whole block in curly braces, after which the condition is checked again (5)."}
 
 We are missing one last ingredient to looping! Break and next.
 
@@ -349,15 +318,7 @@ for (i in 1:10) {
 
 Let's break it down:
 
--   `if (i == 5) { next }` is
-    the next statement. If `i` is equal to 5, it skips the
-    rest of the loop and continue with the next iteration. 5 won't be
-    printed!
--   `if (i > 8) { break }` is the break
-    statement. If `i` is greater than 8, it immediately terminates the
-    loop, regardless of the loop condition. As a result, we stop at 8,
-    and don't continue to up to 10. `break` could be an alternative
-    stopping condition to a while loop.
+![](images/chapter3/annot_break_next.svg){fig-alt="The loop above with two blocks boxed: the if statement with next, which skips 5 (1), and the if statement with break, which stops the loop after 8 (2)."}
 
 Using `break` and `next` statements in loops
 can sometimes make the code harder to understand and debug, because they

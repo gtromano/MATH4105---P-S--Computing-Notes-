@@ -48,9 +48,7 @@ x <- 1:10 # create a vector with the first 10 integers
 x |> sum() |> log()
 ```
 
-In this example, we start with a vector `x` containing the numbers from 1 to 10.
-We then use the pipe operator to pass this vector to the `sum()` function, which calculates the sum of all elements in the vector.
-The result of this operation (55) is then passed to the `log()` function, which calculates the natural logarithm of the input.
+![](images/chapter5/annot_pipe.svg){fig-alt="The pipe x |> sum() |> log() with its three steps boxed: the vector x (1), sum (2), and log (3)."}
 
 This code is equivalent to writing:
 

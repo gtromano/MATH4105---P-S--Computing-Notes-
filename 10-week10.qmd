@@ -67,20 +67,7 @@ ggplot(mtcars, aes(x=mpg)) +
 
 Let's break down the syntax:
 
--   `ggplot(mtcars, aes(x=mpg))`.
-    initializes a ggplot object.
-    `mtcars` is the data frame we're using we wish to get the data from, and aes(x=mpg) sets the aesthetic mappings, which define how variables in the data are mapped to visual properties of the plot.
-    In this case, we're mapping the mpg variable to the x-axis.
-
--   `+`.
-    The plus operator is used to add layers to the plot.
-    You can add as many layers as you want to a ggplot by chaining them together with `+`.
-
--   `geom_histogram(binwidth=5)`.
-    This adds a histogram layer to the plot.
-    The binwidth argument sets the width of the bins in the histogram.
-    Geometries can have different options!
-    Try to change the binwidth and see what happens.
+![](images/chapter5/annot_ggplot.svg){fig-alt="The ggplot code above with three parts boxed: the ggplot call with its data and aesthetics (1), the plus that adds layers (2), and the histogram layer (3)."}
 
 To solidify the concept of aesthetic mapping, let's see what happens by swapping the `x` for a `y` in our `aes` function:
 

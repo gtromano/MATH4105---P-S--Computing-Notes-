@@ -231,12 +231,7 @@ fizzbuzz_v10299384(7)
 
 What on earth is going on? Well, let's try to break it down:
 
--   `remainder_printer` is a lambda function that takes three arguments: `p`, `q`, and `message`. It checks if `p` is divisible by `q` (i.e., `p` modulo `q` equals `0`), and if so, it returns `message`; otherwise, it returns an empty string.
--   `fizzbuzz_v10299384` is a function that takes one argument: `x`, our number, and returns the FizzBuzz string.
-    -   It defines a lambda function `f` that takes one argument: `printer` (which is expected to be a function). It returns a new lambda function that takes one argument `x`, our number to check. Recall, that a function can take *another function* as input and return a new function by overloading its arguments.
-    -   The function returned by f, is another lambda: this returns the concatenation of the results of calling `printer` with `x`, `3`, and `"fizz"`, and with `x`, `5`, and `"buzz"`.
-    -   We we then call `f` with `remainder_printer` as the argument, this will return a lambda that, as described above, will concatenate the fizz and buzz strings. The first step is done with `f(remainder_printer)`. This new **unnassigned** function is then immediately called with `x` via `f(remainder_printer)(x)`.
-    -   If the result of this operation is an empty string, we return `x` instead. The condition on the length of the string is checked with `nchar`.
+![](images/chapter4/annot_fizzbuzz.svg){fig-alt="The fizzbuzz_v10299384 code above with six parts boxed: remainder_printer (1), the whole function (2), the lambda f (3), the function that f returns (4), the double call f(remainder_printer)(x) (5), and the empty-string check (6)."}
 
 This could have been shortened of at least a couple of statements (try it yourself!). But this should have showcased how many things we can do with functions. Next week, we are going to use some of these concepts to build *the ultimate FizzBuzz program* (not underselling).
 
