@@ -457,7 +457,7 @@ Then, the `summarise` function applies a transformation to one or more columns w
 This transformation is typically an aggregation operation that reduces each subgroup to a single row, such as computing the mean, sum, or count.
 Graphically:
 
-![](images/chapter5/groupbysumm.png){width="612"}
+![](images/chapter5/groupbysumm.svg){width="612"}
 
 Let's use our `mtcars` data frame to illustrate these functions work.
 First, we'll compute the average miles per gallon (mpg) and horsepower (hp) across various engine types (vs).

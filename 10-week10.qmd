@@ -43,7 +43,7 @@ The Grammar of Graphics allows us to create a wide variety of plots by breaking 
     In our scatter plot example, each point representing a car is a layer.
     Some of the geometries will share the same aesthetics: for example, both the scatter plot and the line plot share the $x$ and the $y$ axis, however one represents data with points, the other with interconnected lines.
 
-![](images/chapter5/ggplot.jpg)
+![](images/chapter5/ggplot.svg)
 
 By specifying these components, we can flexibly and systematically create a wide variety of plots.
 For instance, we could easily switch from a scatter plot to a line plot, or change the way data values are mapped to colors.

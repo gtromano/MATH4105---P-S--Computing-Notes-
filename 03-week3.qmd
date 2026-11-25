@@ -325,7 +325,7 @@ get some more. Or say, for example, that you need to code something,
 maybe for an assignment :) What you might end up doing, is the
 following:
 
-![](images/chapter2/code_something.png)
+![](images/chapter2/code_something.svg)
 
 **I have to remark that this was a joke:** remember that if you cheat at
 this stage with programming you are just cheating yourself.

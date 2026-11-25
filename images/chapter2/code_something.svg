@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="452" viewBox="0 0 410 452" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<defs><marker id="open" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="white" stroke="#222222" stroke-width="1.2"/></marker></defs>
+<rect x="25" y="2" width="120" height="42" rx="8" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="85" y="19" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">I need to code</text><text x="85" y="35" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">something</text>
+<line x1="85" y1="44" x2="85" y2="88" stroke="#222222" stroke-width="1.5" marker-end="url(#open)"/>
+<polygon points="85,88 167,128 85,168 3,128" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="85" y="125" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">chat-GPT can do</text><text x="85" y="141" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">it for me</text>
+<line x1="167" y1="128" x2="224" y2="128" stroke="#222222" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="195" y="121" font-size="11" text-anchor="middle" fill="#222222" font-weight="normal">True</text>
+<rect x="225" y="99" width="126" height="60" rx="8" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="288" y="118" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">“I am truly the</text><text x="288" y="133" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">greatest programmer</text><text x="288" y="148" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">ever lived”</text>
+<text x="377" y="133" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">OUT 1</text>
+<line x1="85" y1="168" x2="85" y2="240" stroke="#222222" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="107" y="208" font-size="11" text-anchor="middle" fill="#222222" font-weight="normal">False</text>
+<polygon points="85,240 169,280 85,320 1,280" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="85" y="277" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">there is a solution on</text><text x="85" y="293" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">Stack Overflow</text>
+<line x1="169" y1="280" x2="224" y2="280" stroke="#222222" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="196" y="273" font-size="11" text-anchor="middle" fill="#222222" font-weight="normal">True</text>
+<rect x="225" y="252" width="126" height="56" rx="8" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="288" y="276" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">“I become Thief, the</text><text x="288" y="291" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">Copy-Paster of Code”</text>
+<text x="377" y="284" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">OUT 2</text>
+<line x1="85" y1="320" x2="85" y2="368" stroke="#222222" stroke-width="1.5" marker-end="url(#open)"/>
+<text x="107" y="348" font-size="11" text-anchor="middle" fill="#222222" font-weight="normal">False</text>
+<rect x="25" y="368" width="120" height="42" rx="8" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="85" y="385" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">Hire someone on</text><text x="85" y="401" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">Fiverr</text>
+<text x="85" y="440" font-size="12" text-anchor="middle" fill="#222222" font-weight="normal">OUT 3</text>
+</svg>

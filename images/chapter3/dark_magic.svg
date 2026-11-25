@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="74" viewBox="0 0 312 74" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<text x="4" y="42" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Input</text>
+<line x1="44" y1="37" x2="82" y2="37" stroke="#222222" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="82" y="6" width="140" height="62" fill="white" stroke="#222222" stroke-width="1.5"/>
+<text x="152" y="30" font-size="13" text-anchor="middle" fill="#222222" font-weight="normal">Dark Magic</text><text x="152" y="46" font-size="13" text-anchor="middle" fill="#222222" font-weight="normal">[commonly known as</text><text x="152" y="62" font-size="13" text-anchor="middle" fill="#222222" font-weight="normal">function]</text>
+<line x1="222" y1="37" x2="258" y2="37" stroke="#222222" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="262" y="42" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Output</text>
+</svg>

@@ -14,7 +14,7 @@ program, a tool you create to do a job so you don't have to. And as a
 program does, you give it an input, it will do some voudou magic, and it
 will spit an output.
 
-![](images/chapter3/dark_magic.png)
+![](images/chapter3/dark_magic.svg)
 
 What's the point of a function you might ask? Well, in programming, we
 use functions when we have tasks that must be performed again and again.

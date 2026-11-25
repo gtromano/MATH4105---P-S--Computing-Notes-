@@ -17,7 +17,7 @@ Last week we introduced lambda functions and function factories. This week we pu
 
 The `map` operation is a function that takes a function and a vector as input, and returns a vector. Each element of the output vector is the result of applying the input function to the corresponding element of the input vector:
 
-![](images/chapter4/map.png)
+![](images/chapter4/map.svg)
 
 This allows us to apply a function to each element of a vector without having to write a loop. We have already done this when running a function on a vector, however, as we are going to see in a moment, map is a much more general statement. In fact, there are many functions in R that are not *vectorized*, meaning they don't naturally handle vector inputs. If you try to apply a non-vectorized function directly to a vector, you might get a bug or unexpected results.
 
@@ -124,7 +124,7 @@ The `reduce` operation is a function that takes a binary function (a function th
 
 This operation is called `reduce` because it reduces a list of values down to a single value. It's also known as `fold`, `accumulate`, `compress`, or `inject` in other programming languages.
 
-![The reduce operation.](images/chapter4/reduce.png){#fig-reduce width="265"}
+![The reduce operation.](images/chapter4/reduce.svg){#fig-reduce width="400"}
 
 To give an example, let's use the `reduce` operation to compute the dot product of two vectors. We have seen this already in @sec-week4, however, this time, we will implement the function ourselves! We can compute this using the `map2` operation to multiply the components and the `reduce` operation to sum the results:
 

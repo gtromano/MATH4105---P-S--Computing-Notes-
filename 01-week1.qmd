@@ -57,7 +57,7 @@ Let's delve a bit deeper into the main components of a computer:
 
 To illustrate how these components interact, let's consider what happens when you run a program e.g. a series of instruction that make sense to your CPU:
 
-![](images/chapter1/architecture.png){width="522"}
+![](images/chapter1/architecture.svg){width="522"}
 
 Say that your program and your data are saved on your hard drive (a type of storage). The program, along with any necessary data, is then loaded from the hard drive into the memory. This allows the CPU to access it. The CPU then carries out the program's instructions, performing calculations and operations on the data stored in the memory. The results of these operations remain in the memory and can be displayed on the screen, saved back to the hard drive, or sent to another device. This process highlights the integral role each component plays in the functioning of a computer.
 
