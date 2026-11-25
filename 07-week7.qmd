@@ -17,7 +17,7 @@ We have seen so far two concepts from past week on how to run functions over col
 
     2.  A function doesn't change anything outside of it, like a *global* variable (from the global enviroment), or do something like writing to disk or displaying to the screen. These are called side-effects.
 
-Funny enough, he quotes Stroustroup, the father of C++:
+Funny enough, he quotes Stroustrup ([here is his recent take on the security of C++](https://www.theregister.com/2025/03/02/c_creator_calls_for_action/)), the father of C++:
 
 *"To become significantly more reliable, code must become more transparent. In particular, nested conditions and loops must be viewed with great suspicion. Complicated control flows confuse programmers. Messy code often hides bugs."*
 
@@ -172,6 +172,37 @@ max_over_grid(f_3, g1, 4)
 
 Try swapping `g1` for `g2` and see what happens!
 
+::: {.callout-tip title="Exercise 7.1: A density factory"}
+The density of a $N(\mu, \sigma^2)$ distribution is
+
+$$
+\varphi_{\mu, \sigma}(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left( -\frac{(x - \mu)^2}{2\sigma^2} \right).
+$$
+
+a.  Write a factory `make_dnorm(mu, sigma)` that returns the function $\varphi_{\mu,\sigma}$ (a lambda in `x`), implementing the formula yourself (`pi` is built in).
+b.  Create `standard <- make_dnorm(0, 1)` and `wide <- make_dnorm(0, 3)`, and evaluate both at $x = 0$ and $x = 1$.
+c.  R already has this density built in: `dnorm(x, mean, sd)`. Check your factory against it with `all.equal()` on a vector of test points, e.g. `seq(-4, 4, by = 0.5)`.
+d.  The function `curve()` takes a function as its first argument and plots it. Plot `standard` over $[-6, 6]$ with `curve(standard, from = -6, to = 6)`, then add `wide` on top with `curve(wide, add = TRUE, col = "red")`. Which one is flatter, and why?
+:::
+
+::: {.callout-tip title="Exercise 7.2: Currying the trimmed mean"}
+The *trimmed* mean drops a fraction of the smallest and of the largest observations before averaging: `mean(x, trim = 0.2)` discards the bottom 20% and the top 20%. Here are the reaction times (in seconds) of four subjects, each with the occasional attention lapse:
+
+```{r}
+#| eval: false
+subj1 <- c(0.31, 0.28, 0.35, 0.30, 4.20)
+subj2 <- c(0.25, 0.29, 0.26, 3.80, 0.27)
+subj3 <- c(0.33, 0.34, 0.31, 0.32, 0.30)
+subj4 <- c(0.29, 5.10, 0.28, 0.30, 0.26)
+```
+
+a.  Write a factory `make_trimmed_mean(trim)` that returns a function computing `mean(x, trim = trim)`.
+b.  Create `plain_mean <- make_trimmed_mean(0)` and `trimmed_mean <- make_trimmed_mean(0.2)`, and use both on each subject.
+c.  Compare the two sets of results. Which subjects change most, and why is the trimmed version a better summary here?
+
+Next week, with `map`, you will be able to run each function on all four subjects in one line.
+:::
+
 ### Fizzbuzz v10299384
 
 We're about to create a weird overly-engineered version of FizzBuzz: `fizzbuzz_v10299384` (the vector solution we had in @sec-week4 was pretty elegant already, so use that in coding interviews). What will follow is an example *for you to break* to illustrate the possibilities of functional programming.
@@ -210,3 +241,11 @@ What on earth is going on? Well, let's try to break it down:
 This could have been shortened of at least a couple of statements (try it yourself!). But this should have showcased how many things we can do with functions. Next week, we are going to use some of these concepts to build *the ultimate FizzBuzz program* (not underselling).
 
 Before doing that, however, we need to introduce the `map` and `reduce` operations.
+
+## What you can do now
+
+-   Write lambda functions with `\(x)`, and function factories that return new functions (currying).
+-   Pass functions as arguments to other functions.
+-   Read (and break!) a short functional program like `fizzbuzz_v10299384`.
+
+Next week, in @sec-week8: `map`, `reduce`, the ultimate FizzBuzz, and a bit of linear algebra.

@@ -225,7 +225,7 @@ FALSE | FALSE
 
 ```
 
-In R, we use `&` for `AND` and `|` for `OR`. More formally, we can use a table to show
+In R, we use `&` for `AND`, `|` for `OR`, and `!` for `NOT` (e.g. `!TRUE` gives `FALSE`). More formally, we can use a table to show
 all the possible outcomes of the `AND` and `OR` operators. Let's say
 that $a, \ b$ are our operands, then:
 
@@ -507,6 +507,15 @@ returns true if both operands are true. Note also that the order of the
 conditions is important, as we need to check the divisibility by both 3
 and 5 first, and then we check the divisibility by 3 or 5 separately.
 
+::: {.callout-warning title="`&&` versus `&`"}
+R also has doubled-up operators `&&` and `||`. They work only on *single* `TRUE`/`FALSE`
+values, and give an error on vectors (which we meet next week). They also *short-circuit*:
+`a && b` never evaluates `b` if `a` is already `FALSE`. That makes them the right choice
+inside `if()` conditions, where you want exactly one `TRUE` or `FALSE`. Rule of thumb:
+`&`/`|` for vectors, `&&`/`||` for `if` conditions. In the FizzBuzz above,
+`n %% 3 == 0 && n %% 5 == 0` works just as well.
+:::
+
 To see how FizzBuzz works, try to replace the value of the
 variable `n` with different numbers, and see what the output is. For
 example, try `n <- 45`, and see what
@@ -536,3 +545,12 @@ paste0("mamma", string_in_a_variable)
 
 Which strings could you collate for "SkibbidiFizzBuzz"?
 :::
+
+## What you can do now
+
+-   Compare values with `==`, `!=`, `<`, `>`, `<=` and `>=`, and be careful when comparing floating point numbers.
+-   Combine logical values with `&` (AND), `|` (OR) and `!` (NOT), knowing which one is evaluated first.
+-   Control the flow of a program with `if`, `else if` and `else`, including nested `if` statements.
+-   Play FizzBuzz (and Skibbidifizzbuzz), collating strings with `paste0()`.
+
+Next week, in @sec-week4, we move from single values to whole collections of them: vectors.

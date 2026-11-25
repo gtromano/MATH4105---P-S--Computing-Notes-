@@ -403,3 +403,12 @@ In this version, instead of breaking out of the loop, we use the `found`
 variable to keep track of whether we've found a number that meets our
 condition. If we have, we skip the rest of the loop iterations without
 explicitly using a `break` statement.
+
+## What you can do now
+
+-   Recognise when a computation has *state*, and when a vectorised function is enough.
+-   Write `for` loops over indices or over the elements of a vector, and grow a vector inside a loop (as in the Fibonacci sequence).
+-   Wrap loops inside functions, for safer and reusable code.
+-   Use nested loops, `while` loops, `break` and `next`.
+
+Next week, in @sec-week7, we look at a different way of thinking about programs, functional programming, which will get rid of most of our `for` loops.

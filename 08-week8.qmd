@@ -173,7 +173,11 @@ generic_fizzbuzz(1:15, c(2, 3, 5, 7),  c("Skibbidi", "Fizz", "Buzz", "Yo"))
 
 :::
 
-## State in Functional Programming
+## State in Functional Programming (optional)
+
+::: {.callout-note title="Optional section"}
+This section, and its exercise, are optional: recursion is a beautiful idea, but we will not use it again in these notes. Read it if you are curious, or skip to the next week.
+:::
 
 The `reduce` operation is a way of performing a *recursion* operation in functional programming. It applies a binary function to the first two elements of a list, then applies the function to the result and the next element, and so on, until it has processed all the elements of the list. This is essentially a function concatenation on the result of a previous iteration. Go and have a better look at @fig-reduce!
 
@@ -240,7 +244,11 @@ print(fibonacci_series(10))
 **You can see it is clearly broken**. Imagine you’re now in the hot seat, interviewing for a top-tier IT company. They slide this code across the table and ask you to either debug the AI’s solution or come up with a better one. Could you rise to the challenge and secure the job?
 :::
 
-## Doing Linear Algebra
+## Doing Linear Algebra (optional)
+
+::: {.callout-note title="Optional section"}
+This section, and its exercise, are optional: we will not need matrices in the rest of these notes. It is a short tour of how R handles them, for the curious.
+:::
 
 ### Building Matrices
 
@@ -413,8 +421,17 @@ $$
 2.  Using the formula above, estimate the coefficients $\hat{\beta}$.
 :::
 
-## An end note to this chapter
-
+::: {.callout-note collapse="true" icon=false title="[OPTIONAL] An end note to this chapter"}
 R is a multi-paradigm language. This means that it has functional programming features, such as those we saw over the past two weeks, as well as **object oriented programming** features (R, in particular, supports even *multiple dispatch*). We have covered functional programming as this is a scientific computing module, but we won't cover the object oriented paradigm. I heavily encourage you to research about it in your own time, in particular if you enjoy programming. Those are all concepts that gravitate around how we define objects on a computer, and how these objects should interact with functions. It can get pretty abstract really quickly, and there's no true solution on which one is the best paradigm -- I personally like a blend of both. And to this date, I still have intense arguments with colleagues about what's the best way of translating something into code, particularly mathematical concepts. For your learning journey, R, being a slab of several programming paradigms, it's a great playground to test and compare these concepts in practice. Recall it was created from a 1970s programming language, and was modernized at least 3 times, to include 3 implementations of object oriented programming and several functional programming features. You could say I have a love/hate relationship with R...
 
 ![](images/chapter4/Rprog.png)
+:::
+
+## What you can do now
+
+-   Apply a function to every element of a vector with `map()` and its typed versions (`map_dbl()`, `map_chr()`, ...), and to two or more vectors with `map2()` and `pmap()`.
+-   Fold a vector down to a single value with `reduce()`.
+-   Generalise FizzBuzz to any list of divisors and phrases.
+-   *(Optional)* Write a recursive function, and know why we rarely do; build, multiply, transpose and invert matrices.
+
+Next week, in @sec-week9, we meet the data frame, the single most important object in applied statistics, and the `tidyverse` tools to handle it.

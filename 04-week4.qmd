@@ -131,6 +131,29 @@ x + y
 
 The elementwise product and sum are performed by using the same arithmetic operators as before, such as `*` and `+`. Note also that the elementwise product and sum preserve the shape and the length of the vectors, meaning that the resulting vector has the same number of elements as the input vectors.
 
+::: {.callout-warning title="Vectors of different lengths: recycling"}
+What if the two vectors have different lengths? R does not give up: it **recycles** the
+shorter vector, repeating it until it matches the longer one. Sometimes that is exactly
+what you want:
+
+```{r}
+1:6 + c(0, 100)     # c(0, 100) becomes 0, 100, 0, 100, 0, 100
+1:6 * c(1, -1)      # alternating signs, in one command
+```
+
+R only complains when the longer length is not a multiple of the shorter, and even then
+it is a *warning*, not an error, and you still get an answer:
+
+```{r}
+1:6 + c(0, 10, 100, 1000)
+```
+
+If your two vectors were *supposed* to be the same length and are not (say a typo dropped
+an observation), R may silently recycle and hand you plausible-looking garbage. When a
+warning like the one above appears, treat it as an error until proven innocent, and check
+the lengths of your vectors.
+:::
+
 ### Doing the dot product of two vectors
 
 Lastly, one important operation that we can do with vectors is the dot product, and this will be super useful to you in the future as you will deal with applications in linear algebra, geometry, and machine learning. Recall that the dot product takes two vectors of the same length, and returns a single number that is the sum of the elementwise products of the vectors. For example, the dot product of the vectors `[1, 2, 3, 4]` and `[5, 6, 7, 8]` is `1*5 + 2*6 + 3*7 + 4*8 = 70`.
@@ -300,6 +323,41 @@ x
 Small hint: You should be careful about the type of output vector in R. You'll notice now it's a character vector.
 :::
 
+### Vectorised choice: `ifelse()`, `any()`, `all()` and `%in%`
+
+When you want an elementwise either/or across a whole vector, use `ifelse()`: it takes a
+logical vector and picks from two alternatives, element by element, in one line:
+
+```{r}
+marks <- c(35, 62, 58, 71, 24)
+ifelse(marks >= 40, "pass", "fail")
+```
+
+Two functions collapse a logical vector down to a single verdict:
+
+```{r}
+x <- c(1, 4, 9, 16)
+any(x > 10)   # is at least one element > 10?
+all(x > 0)    # are they all positive?
+```
+
+And `%in%` checks membership, which beats chaining many `==` together with `|`:
+
+```{r}
+5 %in% c(1, 3, 5, 7)
+c(2, 5, 8) %in% c(1, 3, 5, 7)   # one answer for each element on the left
+```
+
+::: {.callout-tip title="Exercise 4.2: The p-value verdict machine"}
+a.  Store a p-value in `p` and write an `if` / `else if` / `else` chain that
+    prints `"significant at the 1% level"` if `p < 0.01`, `"significant at the
+    5% level"` if `p < 0.05`, and `"not significant"` otherwise. Test it on
+    `p = 0.003`, `p = 0.02` and `p = 0.7`.
+b.  Now do it for the whole vector
+    `p_values <- c(0.001, 0.02, 0.049, 0.051, 0.2)` in a single line, by
+    nesting one `ifelse()` inside another.
+:::
+
 ### Some Useful Functions
 
 We finish this chapter with few useful functions that work with vectors. Those will come in handy in your scientific computing endeavors, as they're all functions that are necessary to extract useful information from our vectors.
@@ -363,3 +421,59 @@ which(neg_index)
 # print the elements in y that are less than 0
 y[which(neg_index)]
 ```
+
+## A first taste of probability: rolling dice
+
+Vectors, logical indexing and the functions above are all we need to start simulating random
+experiments. The function `sample()` draws values at random from a vector. To roll a fair die
+10 times:
+
+```{r}
+set.seed(4105)   # fix the random numbers, so you get the same rolls as these notes
+rolls <- sample(1:6, size = 10, replace = TRUE)
+rolls
+```
+
+`replace = TRUE` puts each face back after it is drawn, so the same number can come up again,
+as with a real die. `set.seed()` fixes the starting point of R's random number generator:
+without it, every run gives different rolls. Try removing it!
+
+Now let's roll many more times, and ask questions with logical vectors:
+
+```{r}
+rolls <- sample(1:6, size = 10000, replace = TRUE)
+
+head(rolls == 6)    # the first few TRUE/FALSE: is each roll a six?
+sum(rolls == 6)     # how many sixes?
+mean(rolls == 6)    # what proportion of the rolls are sixes?
+```
+
+When we do arithmetic on logical values, `TRUE` counts as 1 and `FALSE` as 0: so `sum()`
+counts the `TRUE`s, and `mean()` gives their proportion. That proportion estimates the
+probability of rolling a six, $1/6 \approx 0.167$, and the more rolls we simulate, the closer
+it tends to get. To count every face at once, use `table()`:
+
+```{r}
+table(rolls)
+```
+
+::: {.callout-tip title="Exercise 4.3: Dice experiments"}
+a.  Simulate 10,000 rolls of a fair die and estimate the probability that the roll is even.
+    Compare with the exact answer, $1/2$.
+b.  Simulate 10,000 rolls of *two* dice (two vectors, `die1` and `die2`), and estimate the
+    probability that their sum is 7. The exact answer is $6/36 = 1/6$: how close are you?
+c.  Estimate the probability that at least one of the two dice shows a six (exact answer:
+    $11/36$). *Hint:* `|` works elementwise.
+d.  Repeat (b) a few times with only 100 rolls, without `set.seed()`. What happens to your
+    estimates? And with 100,000 rolls?
+:::
+
+## What you can do now
+
+-   Create vectors with `c()`, `:`, `seq()` and `vector()`, and load libraries with `library()`.
+-   Do elementwise arithmetic and apply functions to whole vectors at once, and recognise recycling when it happens.
+-   Access, select and overwrite elements by position, with logical vectors, and with conditions like `x[x > 3]`.
+-   Use `ifelse()`, `any()`, `all()`, `%in%`, `max()`, `which.max()`, `which()` and friends.
+-   Simulate dice with `sample()`, and estimate probabilities with `mean()` of a logical vector.
+
+Next week, in @sec-week5, we stop relying only on the functions R gives us, and start writing our own.

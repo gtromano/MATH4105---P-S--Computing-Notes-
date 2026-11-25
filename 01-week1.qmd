@@ -110,6 +110,15 @@ print("Beep bop beep")
 
 As the comment (that bit in that starts with the `#)`, suggests, what you saw is a chunk of R code that *prints to output* the text "Beep bop beep". On top you will find the code, and on the bottom the result, *i.e.* the output. The comment does not get executed, so it's just an explanation of what you are seeing. The actual code statement, `print("Beep bop beep")`, is the one that does all the job, and, as the comments suggests, prints the text "Beep bop beep".
 
+Comments deserve a word of their own. Any text after a `#` on a line is ignored by R, which makes it the place to explain *why* the code does what it does:
+
+```{r}
+# convert a temperature from Celsius to Fahrenheit
+20 * 9 / 5 + 32
+```
+
+We comment code generously in these notes, and you should do the same in yours. One of the hardest tasks in programming is to understand somebody else's code, and this includes yours 5 years from now. Comments are your best friend. Note how LLMs generated code is full of comments! I personally find this helps a lot.
+
 ### A glorified calculator
 
 That's it, the CPU is a glorified calculator, end of the Section. Nothing more to it, even if sometimes you might have heard complex codes and names like i7, i5, A4, Pentium 5, Neural Pre-processor, Snapdragon, Qbits, SmartBpprop, Bombastic, Mr fantastic, etc. Anyway, let us not worry about this now, but open up a new R script. Copy and paste the following code snippets into it. Then, placing your cursor next to each snippet, press `ctrl + enter` on your keyboard, you will see the result popping up in the console. What's going to happen under the hood once you are sending a command to R, is that process I mentioned earlier. The interpreter, will convert your command into machine code, and pass it down to the processor. The processor is going to crunch the numbers, and send back an output, that will then be displayed on your screen.
@@ -149,6 +158,10 @@ The order of the operations comes from algebra, so in that snippet, we will firs
 | Natural log  | `log(2)`      |
 | Expontential | `exp(2)`      |
 
+::: {.callout-note title="Getting help"}
+Every R function has a help page: `?sqrt` (or `help(sqrt)`) opens the documentation for `sqrt`. The *Description*, *Usage* and *Arguments* sections are the ones to read first, and the *Examples* at the bottom can be copy-pasted. For anything the help pages cannot answer, the internet is your best friend. Generally LLMs are great at answering questions about usage as well, in particular if you point them to the current documentation.
+:::
+
 ::: {.callout-tip title="Exercise 1.1"}
 Using numbers of your own, try the other basic mathematical operations listed above. Split a £10 bill across 3 people, check if 91 is a prime number using the modulus with the first 5 primes or get the Euler number. Play around, be wild.
 :::
@@ -173,3 +186,12 @@ $$ Here you go, be free, little bird:
 ```{r}
 sqrt(3 / 4) / (1 / 3 - 2 / pi^2)
 ```
+
+## What you can do now
+
+-   Explain what the CPU, the memory and the storage of a computer do, and how a program uses them.
+-   Run R code from a script in RStudio, and explain it with `#` comments.
+-   Use R as a calculator: arithmetic, `%%`, powers, `sqrt()`, `exp()`, `log()` and trigonometric functions, with brackets to control the order of operations.
+-   Look up any function with `?`.
+
+Next week, in @sec-week2, our calculator learns to remember: we will store results in variables, and save them to files that survive when R is closed.

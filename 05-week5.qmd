@@ -25,8 +25,6 @@ and think: "Should I write a function for this?" Remember, in the world
 of coding, being lazy is often a good thing! We aim for efficiency, not
 repetitive strain injury.
 
-![](images/chapter3/homer.jpg){width="366"}
-
 Imagine if every time you need to compute the square root, you need to
 write the code to compute the square root over and over again. Well, but
 in practice, you don't have to! There's *a function* that does the job
@@ -238,7 +236,7 @@ code. Remember, everyone was a beginner once, and every expert has made
 plenty of mistakes along the way. So don't be discouraged by bugs in
 your code - they're just opportunities to learn and improve!
 
-::: {.callout-note title="Note for the more experienced users"}
+::: {.callout-note collapse="true" icon=false title="[OPTIONAL] Note for the more experienced users"}
 It's worth noting that
 debugging tools can be incredibly helpful for identifying and resolving
 issues in your code. A debugger is a program that helps you inspect
@@ -387,3 +385,11 @@ As we did with the functions we created before, you should:
     iii. 3 cups of oat milk
     iv. 2 cups of flour plus one cup of water
 :::
+
+## What you can do now
+
+-   Write your own functions with `function()`, with one or more arguments and default values, returning results with `return()`.
+-   Explain the difference between the global and the local environment, and spot the bugs that mixing them up can cause.
+-   Read the documentation of any function with `help()` (or `?`), and use `print()` to see what is happening inside your code.
+
+Next week, in @sec-week6, we meet loops: the tool for computations where each step depends on the previous one.

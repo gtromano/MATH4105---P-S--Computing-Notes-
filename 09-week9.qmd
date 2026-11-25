@@ -524,3 +524,13 @@ You should:
 
 Do our finding reflect what we mentioned above?
 :::
+
+## What you can do now
+
+-   Load the `tidyverse`, and chain operations with the pipe `|>`.
+-   Build a data frame, and access its columns, rows and single elements.
+-   Manipulate data frames with `bind_rows()`, `mutate()`, `filter()`, `arrange()` and `select()`.
+-   Import a csv file into a data frame, explore it, and convert variables to factors.
+-   Summarise groups of observations with `group_by()` and `summarise()`.
+
+Next week, in @sec-week10, we turn data frames into plots with `ggplot`.

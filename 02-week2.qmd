@@ -100,6 +100,16 @@ result
 
 In this refactored code, we first calculate the numerator and the denominator separately and store them in variables. Then, we perform the division operation and store the result in another variable. This makes the code easier to read and understand. It also allows us to reuse the `numerator` and `denominator` calculations if needed elsewhere in the code. This is a good practice in programming. It not only makes the code cleaner but also more efficient.
 
+::: {.callout-tip title="Exercise 2.1: Compound interest, minimal effort"}
+You deposit £2000 in an account paying 3.5% interest per year. After $t$ years the balance
+is $2000 \times 1.035^{t}$.
+
+a.  Create variables `deposit`, `rate` and `years` (set it at 10 years), and compute the final balance *using only the variables*, storing it in `balance`.
+b.  How much interest did you earn in total?
+c.  A rival bank offers 5%. Change `rate`, re-run your lines, and report the new balance.
+    Notice how little typing part (c) took: that is why we use variables.
+:::
+
 ## Storing Data on the Hard Drive
 
 When you're working with a programming language like R, any variables you create are stored in your computer's memory (the RAM). This is a type of storage that's fast and easy for your computer to access, which is why it's used for tasks that are currently running. However, memory is volatile, which means that once the power is turned off or your program finishes running, any data stored in memory is lost.
@@ -153,6 +163,13 @@ But *where* have we stored our `data.csv`? Well, in the working directory. The *
 In **R**, you can learn about your current working directory with `getwd()` and set it with `setwd("your/directory/path")`.
 Try to run the `getwd()` command in your script, and this should print the location where you will find your file `data.csv` as this was the directory you were working in.
 
+::: {.callout-warning title="Hard-coded filepaths"}
+Rather than hard-coding long paths like `"C:/Users/you/Desktop/stuff/..."` (which break the
+moment the script moves to another machine), the sane workflow is to keep your scripts and
+data in one folder and make that the working directory (in RStudio: *Session > Set Working
+Directory > To Source File Location*).
+:::
+
 Now what you might wonder, *what is a file path? What on earth is a location?*. Well, a file path is a string that tells us the location of a file on our computer. You may familiar with this concept already, but if you're not, don't worry, you will find what you need below. The idea is that files are stored on your hard drive, and, to access these, at user level, you'll need to navigate a file structure. A **file structure** is how files are organized on your computer. You can think of it like a tree, where each folder (also known as a directory) is a branch that can hold more folders or files (the leaves):
 
 ![A file structure in unix: you can see how from the root directory `"/"`, you have some sub-directories, and sub-directories, e.g. `"/bin"` or `"/Users"`. In turn, those directories have other sub-directories, e.g. `"/Users/larry"`. In Windows or Mac you'd find a slightly different structure, but the concept is the same.](https://swcarpentry.github.io/shell-novice/fig/home-directories.svg)
@@ -181,3 +198,22 @@ Here, we're writing the same data to a file in a subdirectory and a file in the 
 ::: {.callout-note title="Note"}
 If you didn't create a directory named (literally) `subdirectory` under your working directory path, then the first write statement will give you an error! Try to create the directory and see if the error still pops up.
 :::
+
+::: {.callout-tip title="Exercise 2.2: There and back again (a csv's tale)"}
+a.  Create a vector `temps` with the daily maximum temperatures
+    $4.2, 6.8, 7.5, 3.1, 5.0, 8.4, 6.9$ (°C, a week in a Lancaster spring).
+b.  Write it to a file called `temps.csv`, without row names.
+c.  Find the file on disk and open it with a plain text editor (Notepad, TextEdit),
+    *not* Excel. Describe what you see: how are the values laid out?
+d.  Read the file back into a new variable and check the values survived the round trip.
+e.  What does the file look like if you forget `row.names = FALSE` in part (b)?
+:::
+
+## What you can do now
+
+-   Store values in variables with `<-`, overwrite them, and update them with statements like `x <- x + 1`.
+-   Break a long calculation into named pieces, so that it is easy to read and to change.
+-   Write data to a csv file with `write.csv()`, and read it back with `read.csv()`.
+-   Find your working directory with `getwd()`, and use relative paths such as `"subdirectory/data.csv"` and `"../data.csv"`.
+
+Next week, in @sec-week3, we teach the computer to compare things and to make decisions: `TRUE` and `FALSE`, logical operators, and `if` statements.
