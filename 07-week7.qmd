@@ -183,6 +183,7 @@ a.  Write a factory `make_dnorm(mu, sigma)` that returns the function $\varphi_{
 b.  Create `standard <- make_dnorm(0, 1)` and `wide <- make_dnorm(0, 3)`, and evaluate both at $x = 0$ and $x = 1$.
 c.  R already has this density built in: `dnorm(x, mean, sd)`. Check your factory against it with `all.equal()` on a vector of test points, e.g. `seq(-4, 4, by = 0.5)`.
 d.  The function `curve()` takes a function as its first argument and plots it. Plot `standard` over $[-6, 6]$ with `curve(standard, from = -6, to = 6)`, then add `wide` on top with `curve(wide, add = TRUE, col = "red")`. Which one is flatter, and why?
+e.  The statistics notes use the $t$ distribution, whose density is `dt(x, df)` in R. Plot `standard` again, and add the $t$ densities with `df = 1`, `2` and `8` on top, e.g. `curve(dt(x, df = 1), add = TRUE, col = "blue")`. How do they differ from the standard normal, and what happens as `df` grows? Compare also `qt(0.975, df = 99)` with `qnorm(0.975)`.
 :::
 
 ::: {.callout-tip title="Exercise 7.2: Currying the trimmed mean"}
@@ -199,8 +200,18 @@ subj4 <- c(0.29, 5.10, 0.28, 0.30, 0.26)
 a.  Write a factory `make_trimmed_mean(trim)` that returns a function computing `mean(x, trim = trim)`.
 b.  Create `plain_mean <- make_trimmed_mean(0)` and `trimmed_mean <- make_trimmed_mean(0.2)`, and use both on each subject.
 c.  Compare the two sets of results. Which subjects change most, and why is the trimmed version a better summary here?
+d.  What does `make_trimmed_mean(0.5)` compute? Compare it with `median()` on each subject.
 
 Next week, with `map`, you will be able to run each function on all four subjects in one line.
+:::
+
+::: {.callout-tip title="Exercise 7.3 (optional): A sampler factory"}
+If $U \sim U(0, 1)$ and $F^{-1}$ is the quantile function of a continuous distribution, then $F^{-1}(U)$ has that distribution. This transformation of a random variable turns uniform random numbers into samples from (almost) anything, and it is how computers simulate from many distributions.
+
+a.  Write a factory `make_sampler(quantile_fn)` that takes a quantile function and returns a function of `n`, drawing `n` samples as `quantile_fn(runif(n))`. (`runif(n)` draws `n` uniform numbers between 0 and 1.)
+b.  With your `exp_quantile()` from Exercise 5.1, create `screen_sampler <- make_sampler(\(p) exp_quantile(p, rate = 1/18))`, and draw the lifetimes of 10,000 phone screens. Check their mean against 18 months.
+c.  Draw a histogram of the lifetimes on the density scale, with `hist(lifetimes, freq = FALSE, breaks = 50)`, and add the density on top with `curve(dexp(x, rate = 1/18), add = TRUE, col = "red")`.
+d.  The same factory works with any quantile function: try `make_sampler(qnorm)`, and check the mean and standard deviation of 10,000 draws.
 :::
 
 ### Fizzbuzz v10299384

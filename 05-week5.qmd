@@ -323,63 +323,37 @@ As you can see, default arguments make our function more flexible and
 easier to use. They allow the function to handle a wider range of
 scenarios while keeping the code clean and readable.
 
-::: {.callout-tip title="Exercise 5.1: Cups to grams converter"}
+::: {.callout-tip title="Exercise 5.1: Your own quantile functions"}
+A phone screen lasts an exponentially distributed time $X$ before it cracks, 18 months on
+average: $X \sim \text{Exp}(\lambda)$, with rate $\lambda = 1/18$ per month. Its cdf is
+$F_X(x) = 1 - e^{-\lambda x}$ for $x \ge 0$ (and $0$ for $x < 0$), and its quantile function,
+the inverse of the cdf, is
+$$
+F_X^{-1}(p) = -\frac{\log(1 - p)}{\lambda}, \qquad 0 < p < 1.
+$$
+(Can you derive it? Solve $F_X(x) = p$ for $x$.)
 
-So I once watched this movie with a small rat chef named Remy. Like it's
-a very popular one, but I can't say the title for copyright reasons.
-Anyway, let's say that one day, Remy decides to leave his home in France
-and set sail for the culinary world of the United States.
-
-But as soon as Remy gets onto American soil, and he starts to explore
-American recipes, he encounters a problem. All the measurements are in
-cups! Back in France, he was used to grams and liters. "Mon Dieu!" he
-exclaimed, "How am I supposed to cook with these cup measurements?"
-[Imagine this phrase with a French accent].
-
-![](images/chapter3/chef.jpeg){width="292"}
-
-But Remy is not a rat to be easily defeated: To make his life easier, he
-decides to hire a programmer on Fiverr to convert cups to grams. You are
-that programmer.
-
-As we did with the functions we created before, you should:
-
-1.  Create a new function `cups_to_ml` that takes as input the number of
-    cups and returns as output the corresponding value in milliliters.
-    Use the relation $$
-    ml = 236.588 * cps
-    $$
-2.  Create a new function called `ml_to_grams`. This function, as above,
-    will need the specific weight, but now the relation is given by the
-    inverse: $$
-    g = ml * \rho,
-    $$ where $\rho$ is the specific weight.
-3.  Create a last function called `cups_to_grams`. This function should:
-    i.  Take as input two arguments: the number of cups, and a string
-        that specifies an ingredient, e.g. `"flour"` or `"water"`.
-        Default this second argument to `water`.
-
-    ii. Convert the amount of cups in milliliters using the function
-        `cups_to_ml`.
-
-    iii. With an if-else if-else statement, it should check the argument
-         `ingredient`, and set a `specific_weight` variable based on the
-         ingredient. You can find the values in the table below:
-
-         | Ingredient | Specific Weight (g/ml) |
-         |:-----------|:-----------------------|
-         | water      | 1                      |
-         | flour      | 0.53                   |
-         | oil        | 0.92                   |
-         | oat Milk   | 1.03                   |
-
-    iv. Call the `ml_to_grams` function with the relative ml and
-        specific weight computed above, and return the result.
-4.  Run the function to convert the following:
-    i.  2 cups of water
-    ii. Half a cup of oil
-    iii. 3 cups of oat milk
-    iv. 2 cups of flour plus one cup of water
+1.  Write a function `exp_cdf(x, rate = 1)` that returns $F_X(x)$. It should work on whole
+    vectors `x`, negative values included: use `ifelse()`.
+2.  Write a function `exp_quantile(p, rate = 1)` that returns $F_X^{-1}(p)$.
+3.  Check your functions against R's own, `pexp()` and `qexp()`, with `all.equal()` on a grid
+    of values, e.g. `seq(-10, 100, by = 5)` for the cdf and `seq(0.05, 0.95, by = 0.05)` for
+    the quantiles. Check also that `exp_cdf(exp_quantile(p, rate), rate)` gives back `p`.
+4.  Write a function `tail_prob(q, rate = 1, side = "lower")` that calls `exp_cdf()`, and
+    with an if - else if - else statement returns $P(X \le q)$ if `side` is `"lower"`,
+    $P(X > q)$ if `side` is `"upper"`, and stops with an error otherwise (look up `stop()`).
+5.  For the phone screen, use your functions to compute:
+    i.  the median lifetime, that is, the 50% quantile;
+    ii. the length of a warranty that 90% of the screens outlive;
+    iii. the probability that a screen survives three years;
+    iv. the probability that it cracks within its first year.
+6.  Quantiles of data. Write a function `my_quantile(x, p)` that returns the $100p\%$ quantile
+    of a vector of data `x`: sort the data with `sort()`, and take the element in position
+    `ceiling(p * length(x))`. The function should stop with an error if `p` is not in
+    $(0, 1]$. Simulate the lifetimes of 10,000 screens with `rexp()`, and compare
+    `my_quantile()` on them with `exp_quantile()`, for a few values of `p`. Compare it also
+    with R's `quantile(x, p, type = 1)` and with the default `quantile(x, p)`. What does
+    `?quantile` say about the default?
 :::
 
 ## What you can do now

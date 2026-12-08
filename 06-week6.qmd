@@ -244,6 +244,13 @@ The function should:
     of the first then numbers of the Fibonacci sequence.
 
 -   Compare the output of `my_cusum` with the built in function `cumsum`.
+
+Finally, a running mean. Roll a die 1000 times with `sample()`, and compute the mean of the
+first roll, of the first two rolls, of the first three, and so on, as
+`running_mean <- my_cusum(rolls) / (1:1000)`. Plot it with `plot(running_mean, type = "l")`,
+and add a horizontal line at the expected value of a roll with `abline(h = 3.5)`. What happens
+as the number of rolls grows? This is the law of large numbers at work, and the statistics
+notes draw the same kind of plot for the running mean of a sample.
 :::
 
 ## More about looping
@@ -364,6 +371,31 @@ In this version, instead of breaking out of the loop, we use the `found`
 variable to keep track of whether we've found a number that meets our
 condition. If we have, we skip the rest of the loop iterations without
 explicitly using a `break` statement.
+
+::: {.callout-tip title="Exercise 6.2: Got, got, need"}
+Each packet of football stickers contains one sticker, equally likely to be any of the 20
+stickers of the album, and sticker number 1 is the shiny one. Opening a packet is
+`sample(1:20, size = 1)`.
+
+a.  Write a function `wait_for_shiny()` that opens packets, with a `while` loop, until the
+    shiny sticker comes out, and returns the number of packets opened *before* it: the
+    failures before the first success, as for the geometric distribution in the probability
+    notes.
+b.  Call your function 10,000 times with a `for` loop, storing the results in a vector.
+    Compare their mean with the expectation of a $\text{Geometric}(\theta)$ random variable,
+    $(1 - \theta)/\theta$, with $\theta = 1/20$, and with the mean of 10,000 draws from
+    `rgeom()`.
+c.  Write a function `complete_album()` that opens packets until each of the 20 stickers has
+    come out at least once, and returns the number of packets opened. *Hint:* start from a
+    vector of 20 `FALSE`s, `got <- rep(FALSE, 20)`, set `got[sticker] <- TRUE` after each
+    packet, and keep going while not `all(got)`.
+d.  Estimate the expected number of packets needed to complete the album from 10,000 albums.
+    The exact answer is $20\left(1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{20}\right)$:
+    compute it in one line, and compare.
+
+Both functions carry a state, the packets opened so far and the stickers you have got: that is
+why they need loops.
+:::
 
 ## What you can do now
 

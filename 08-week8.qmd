@@ -61,11 +61,13 @@ squares <- map_dbl(1:5, make_power(2))
 squares
 ```
 
-::: {.callout-tip title="Exercise 8.1"}
-1.  Create a vector of the first 15 natural numbers.
-2.  Run the `fizzbuzz_v10299384` function (from last week) on the vector above and see what happens. It should work, right? No?
-3.  Now, run `fizzbuzz_v10299384` with map on the same vector, and see the result.
-4.  Lastly, research the function factory `Vectorize`, try to vectorise `fizzbuzz_v10299384` and run it as you did in point 2. Did you fix the issue?
+::: {.callout-tip title="Exercise 8.1: Sampling distributions with map"}
+The length of a call to a customer-service line is exponentially distributed with mean 4 minutes, so that $\mu = 4$ and $\sigma = 4$. As in the statistics notes, we look at the sample mean $\bar X$ of the lengths of $n$ calls.
+
+1.  Write a lambda `sample_mean <- \(n) mean(rexp(n, rate = 1/4))`, which simulates $n$ calls and returns their mean length. Run `sample_mean(30)` a few times.
+2.  To repeat the experiment 1000 times, you might try `sample_mean(rep(30, 1000))`. Why do you get a single number? (Look at what `rexp()` does when `n` is a vector, in `?rexp`.) Our function is not vectorised. Get 10,000 sample means of 30 calls with `map_dbl()` instead. Then research the function factory `Vectorize`, vectorise `sample_mean`, and try `rep(30, 1000)` again.
+3.  Draw a histogram (`hist()`) of 10,000 sample means for $n = 2$, $5$ and $30$. What happens to the shape as $n$ grows? Compare the standard deviation of the means with the standard error, $\sigma / \sqrt{n}$. *Hint:* you can `map` over the three values of $n$ too.
+4.  Write a lambda `ci95 <- \(x) ...` that returns the approximate 95% confidence interval $\bar x \pm t_{0.975,\, n-1}\, s / \sqrt{n}$ of a vector of data `x` (`qt()` gives the quantiles of the $t$ distribution). Simulate 10,000 samples of 30 calls, compute the interval for each, and find the proportion of intervals that contain the true mean, $\mu = 4$. Is it close to 95%? Repeat with samples of 5 calls. Which of the conditions for this interval, in the statistics notes, explains what you see?
 :::
 
 ### Map 2

@@ -100,14 +100,26 @@ result
 
 In this refactored code, we first calculate the numerator and the denominator separately and store them in variables. Then, we perform the division operation and store the result in another variable. This makes the code easier to read and understand. It also allows us to reuse the `numerator` and `denominator` calculations if needed elsewhere in the code. This is a good practice in programming. It not only makes the code cleaner but also more efficient.
 
-::: {.callout-tip title="Exercise 2.1: Compound interest, minimal effort"}
-You deposit £2000 in an account paying 3.5% interest per year. After $t$ years the balance
-is $2000 \times 1.035^{t}$.
+::: {.callout-tip title="Exercise 2.1: Flagged by the AI detector"}
+A (fictional) AI detector checks essays for AI-written text. It flags 90% of the essays that
+are AI-written, but it also flags 3% of the essays written by humans. Suppose that 2% of the
+essays it checks are AI-written. From the probability notes, the law of total probability and
+Bayes' theorem give
+$$
+P(\text{flag}) = P(\text{flag} \mid \text{AI})\,P(\text{AI}) + P(\text{flag} \mid \text{human})\,P(\text{human}),
+\qquad
+P(\text{AI} \mid \text{flag}) = \frac{P(\text{flag} \mid \text{AI})\,P(\text{AI})}{P(\text{flag})}.
+$$
 
-a.  Create variables `deposit`, `rate` and `years` (set it at 10 years), and compute the final balance *using only the variables*, storing it in `balance`.
-b.  How much interest did you earn in total?
-c.  A rival bank offers 5%. Change `rate`, re-run your lines, and report the new balance.
-    Notice how little typing part (c) took: that is why we use variables.
+a.  Create the variables `prevalence` (the probability that an essay is AI-written), `sensitivity` (the probability that an AI-written essay is flagged) and `false_alarm` (the probability that a human essay is flagged).
+b.  Compute the probability that an essay is flagged *using only the variables*, storing it in `p_flag`.
+c.  An essay is flagged. Compute the probability that it was AI-written, storing it in `p_ai_given_flag`. Are you surprised?
+d.  In another course, 30% of the essays are AI-written. Change `prevalence`, re-run your lines, and report the new answer to (c).
+e.  Back to 2% (re-run from (a)). A flagged essay goes through a second detector, with the same error rates as the first and making its mistakes independently of it, and it is flagged again. Run `prevalence <- p_ai_given_flag`, then re-run (b) and (c): how likely is it now that the essay is AI-written?
+
+Notice how little typing parts (d) and (e) took: that is why we use variables. And in (e) a
+variable is overwritten with a value computed from it, as in `x <- x + 1`: the answer after the
+first detector is the starting point for the second.
 :::
 
 ## Storing Data on the Hard Drive

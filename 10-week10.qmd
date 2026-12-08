@@ -278,66 +278,59 @@ ggsave("my_plot.png", g, width=6, height=4)
 This will save the scatter plot as a PNG file named "my_plot.png".
 You can change the filename to save it as a different type (like .jpg or .pdf) or to a different location as usual!.
 
-::: {.callout-tip title="Exercise 10.2: ggplots of periodic functions"}
+::: {.callout-tip title="Exercise 10.2: ggplots of likelihoods"}
 
-In this exercises we will be plotting few sine and cosine waves.
-This should combine both knowledge of creating a data frame, and ggplot.
-The exercise has various levels of completition, from a basic level where we will be plotting a sine function from 1 to 10, to an advance level where we will be displaying multiple periodic functions.
+In a survey of 20 students, 6 say that they read the lecture notes before the lecture.
+We model the number of students who say yes as $X \sim \text{Bin}(20, \theta)$, with $\theta$ unknown.
+As in the statistics notes, the likelihood of $\theta$ is the probability of what we observed, $L(\theta) = P_\theta(X = 6)$, seen as a function of $\theta$.
+The exercise has various levels of completion, from a basic level where we plot one likelihood, to an advanced level where we compare deviances.
 
-**Basic.** Via ggplot, plot a sinusoidal function, $y = \sin(x)$, from 0 to 10:
+**Basic.** Via ggplot, plot the likelihood $L(\theta)$ for $\theta$ between 0 and 1:
 
-1.  You want to create a sequence of numbers, `x`, of at least 100 values ranging from 0 to 10.
+1.  Create a sequence of values `theta`, from 0 to 1 with a step of 0.001.
 
-2.  You then want to run the sine function on this sequence to get the `y`
+2.  Compute the likelihood at each value with `dbinom(6, size = 20, prob = theta)`: `dbinom()` is vectorised in `prob` too.
 
-3.  Store the results of this operation in a data frame
+3.  Store the results in a data frame, and plot a line with `geom_line()`.
 
-4.  Plot a line using ggplot's `geom_line()`.
+4.  Add a vertical line at the maximum likelihood estimate, $\hat\theta = 6/20$, with `geom_vline(xintercept = 0.3)`. Does it sit at the peak?
 
-**Medium.** Modify the code above to add the additional function $y=\cos(x)$.
-You should get something like:
+**Medium.** A second survey finds 60 yes out of 200 students, and a third one 600 out of 2000: all three surveys give the same estimate, $\hat\theta = 0.3$.
+Plot the three likelihoods on one plot, with a different colour for each survey.
+To compare them, divide each likelihood by its maximum, so that each curve peaks at 1 (this is the *relative likelihood*, $L(\theta)/L(\hat\theta)$).
+What happens to the curve as the survey grows?
+
+-   How many columns should your data frame have?
+
+**Advanced.** The deviance is $D(\theta) = 2\{\ell(\hat\theta) - \ell(\theta)\}$, where $\ell(\theta) = \log L(\theta)$ is the log-likelihood (`dbinom(..., log = TRUE)` computes it directly).
+The values of $\theta$ with $D(\theta) < 3.84$ form an approximate 95% confidence interval for $\theta$.
+Using `ggplot`, write a program that plots the deviance of each of the three surveys in its own facet, with a horizontal line at 3.84, and read the three confidence intervals off the plot.
+
+-   Use a grid of `theta` from 0.01 to 0.99, as the log-likelihood is $-\infty$ at 0 and 1.
+
+-   Avoid copying and pasting the code for each survey, or a `for` loop: write a lambda that, given the number of yes `x` and the number of students `n`, returns a data frame with the deviance over the grid, then use `pmap` to generate the data frames and `reduce` to combine them.
+
+-   The deviance gets huge away from $\hat\theta$: zoom in on the interesting part with `coord_cartesian(ylim = c(0, 10))`.
+:::
+
+::: {.callout-tip title="Exercise 10.3 (optional): Does the model fit?"}
+
+The statistics notes check the fit of a model with a QQ plot: the quantiles of the data against the quantiles of the fitted distribution.
+If the model fits, the points lie close to the line $y = x$.
+Here are the gaps, in minutes, between the messages of two group chats:
 
 ```{r}
-#| echo: false
-x = seq(0, 10, by=0.01)
-names = c("sin", "cos")
-funcs = c(sin, cos)
-freqs = c(1, 1)
-df_gen <- \(name, fx, fr) data.frame(x = x,
-                           y = fx(fr * x),
-                           freq = fr,
-                           func = name)
-db <- pmap(list(names, funcs, freqs), df_gen) |> reduce(bind_rows)
-ggplot(db) + aes(x=x, y=y, col=func) + geom_line()
+#| eval: false
+set.seed(4105)
+chat1 <- rexp(300, rate = 1/5)
+chat2 <- rgamma(300, shape = 4, rate = 4/5)
 ```
 
--   The x-axis should range from 0 to 10, with a step size of 0.01.
+1.  Both chats have a mean gap of about 5 minutes. Fit an exponential distribution to each chat by maximum likelihood: for the exponential, the MLE of the rate is $\hat\lambda = 1/\bar x$.
 
--   Use different colours for each curve (sine or cosine)
+2.  Draw the QQ plot of each chat against its fitted exponential distribution, with `ggplot(data, aes(sample = gap)) + stat_qq(distribution = qexp, dparams = list(rate = lambda_hat)) + geom_abline()`. Which chat does the exponential model fit?
 
--   How many columns should have your dataframe?
-
-**Advanced.** Using `ggplot`, write a program that generates the plot below:
-
-```{r}
-#| echo: false
-x = seq(0, 10, by=0.01)
-names = c("sin", "cos") |> rep(3)
-funcs = c(sin, cos) |> rep(3)
-freqs = c(.5, 1, 2) |> rep(each = 2)
-db <- pmap(list(names, funcs, freqs), df_gen) |> reduce(bind_rows)
-ggplot(db) + aes(x=x, y=y, col=func) + geom_line() + facet_grid(freq~.)
-```
-
-Each subplot should be comparing sines and cosines with different frequencies.
-The plot should show 6 sinusoidal functions:$$\sin\left(\frac{x}{2}\right), \sin(x), \sin(2x), \cos\left(\frac{x}{2}\right), \cos(x), \cos(2x)$$
-
--   The plot should have three subplots, one for each frequency ($\frac{1}{2}$, 1, and 2).
-    Each subplot should contain both the sine and cosine functions, as above
-
--   Avoid *computing everything by hand* (e.g. copy pasting the dataframe code 6 times) or `for` loop.
-    TIP: Use `map` to generate your dataframes and `reduce` to combine them.
-    Use lambda functions where necessary.
+3.  Draw the histograms of the two chats: could you have guessed?
 :::
 
 ## What you can do now

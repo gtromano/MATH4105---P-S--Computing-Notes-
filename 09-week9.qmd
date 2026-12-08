@@ -504,23 +504,48 @@ Just think about F1: while it's true that drivers have control over gear changes
 They use a semi-automatic transmission system where they initiate gear changes using paddles on the steering wheel, but the actual gear change is performed by an onboard computer.
 So, while our analysis holds true for the cars of yesteryears, the automotive world has come a long way since then!
 
-::: {.callout-tip title="Exercise 9.1: An mtcars analysis"}
+::: {.callout-tip title="Exercise 9.1: Your Wrapped"}
 
-In this exercise, we will further explore the `mtcars` dataset.
-The goal is to create a new variable, efficiency, and summarise the data to produce meaningful statistics.
+Every December, Spotify Wrapped tells its users how many minutes of music they listened to, their top artists and, since 2025, their "listening age".
+Download the file `wrapped.csv` from Moodle, and save it in your working directory.
+It holds a year of (fictional) listening history, one row per play, with the columns `date`, `track`, `artist`, `genre`, `release_year` and `ms_played`, the time the track was played for, in milliseconds.
 You should:
 
-1.  Create a new column "efficiency" which is the ratio of miles per gallon to horsepower.
+1.  Import the data and explore it with `head()` and `str()`. Are there any missing values? Where?
 
-2.  Filter the data to only include cars with the straight engine.
+2.  Create a new column, `minutes`, with the minutes played.
 
-3.  Arrange these cars in descending order of efficiency and print the head of our data frame.
+3.  Spotify only counts a play as a *stream* if the track was played for at least 30 seconds. Filter out the shorter plays, the skips, and store the result in `streams`. How many plays were skips?
 
-4.  Group the original data by type of transmission and number of cylinders.
+4.  How many minutes were streamed in total?
 
-5.  Calculate the average efficiency for each group.
+5.  Find the top 5 artists by minutes streamed, and the top track.
 
-Do our finding reflect what we mentioned above?
+6.  For each genre, compute the number of streams and the minutes streamed, sorted from the most streamed genre.
+
+7.  The listening age. Spotify does not publish its formula, but the idea is that we feel most attached to the music of our formative years, around age 18. Here is a simple version:
+
+    i.  The *musical year* is the average release year of the streams, weighted by the minutes streamed: $$\bar y_w = \frac{\sum_i m_i\, y_i}{\sum_i m_i},$$ where $y_i$ is the release year and $m_i$ the minutes of stream $i$. Compute it with `summarise()`, and check it with R's `weighted.mean()`. Watch out for the missing values!
+
+    ii. The listening age is the age, in 2026, of someone who was 18 in the musical year. Compute it.
+
+    iii. Why weight by the minutes streamed, rather than giving every stream the same weight?
+
+The weights $m_i / \sum_j m_j$ are non-negative and sum to 1, like a pmf: the musical year is the expected release year of a minute of your listening, $E[Y] = \sum_y y\, p_Y(y)$.
+:::
+
+::: {.callout-tip title="Exercise 9.2: How sure is your Wrapped?"}
+
+Your listening age comes from one year of streams: with a different year of listening, you would have got a slightly different number.
+The statistics notes measure this kind of uncertainty with the bootstrap: resample the data with replacement, recompute the estimate, and repeat many times.
+
+1.  Write a function `musical_year(df)` that takes a data frame of streams and returns its musical year, as in Exercise 9.1.
+
+2.  `slice_sample(streams, prop = 1, replace = TRUE)` draws a bootstrap sample: as many rows as `streams`, drawn with replacement. Compute the musical year of a bootstrap sample. Is it the same as the original one?
+
+3.  With `map_dbl()`, compute the musical year of 2000 bootstrap samples (the statistics notes use a `for` loop, but we know better now).
+
+4.  Compute a 95% bootstrap interval for the musical year with the percentile method, `quantile(boot, c(0.025, 0.975))`, and turn it into an interval for the listening age. Careful with the order of the endpoints!
 :::
 
 ## What you can do now

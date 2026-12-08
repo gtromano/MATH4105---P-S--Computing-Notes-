@@ -164,6 +164,13 @@ Every R function has a help page: `?sqrt` (or `help(sqrt)`) opens the documentat
 
 ::: {.callout-tip title="Exercise 1.1"}
 Using numbers of your own, try the other basic mathematical operations listed above. Split a £10 bill across 3 people, check if 91 is a prime number using the modulus with the first 5 primes or get the Euler number. Play around, be wild.
+
+Then use R as a probability calculator. Look up `choose()` and `factorial()` with `?choose`, and compute:
+
+a.  the number of possible outcomes when three coins are tossed;
+b.  the probability that two fair dice add up to 9 (count the outcomes on the 6 by 6 grid of the two dice first);
+c.  the probability of rolling three sixes with three dice;
+d.  the number of different tickets in a lottery where you pick 6 numbers out of 59, and the probability of winning the jackpot with a single ticket.
 :::
 
 #### Putting an order to operations

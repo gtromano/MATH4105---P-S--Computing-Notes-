@@ -348,15 +348,7 @@ And `%in%` checks membership, which beats chaining many `==` together with `|`:
 c(2, 5, 8) %in% c(1, 3, 5, 7)   # one answer for each element on the left
 ```
 
-::: {.callout-tip title="Exercise 4.2: The p-value verdict machine"}
-a.  Store a p-value in `p` and write an `if` / `else if` / `else` chain that
-    prints `"significant at the 1% level"` if `p < 0.01`, `"significant at the
-    5% level"` if `p < 0.05`, and `"not significant"` otherwise. Test it on
-    `p = 0.003`, `p = 0.02` and `p = 0.7`.
-b.  Now do it for the whole vector
-    `p_values <- c(0.001, 0.02, 0.049, 0.051, 0.2)` in a single line, by
-    nesting one `ifelse()` inside another.
-:::
+You will put `ifelse()` to work in Exercise 4.3, at the end of this chapter.
 
 ### Some Useful Functions
 
@@ -457,7 +449,7 @@ it tends to get. To count every face at once, use `table()`:
 table(rolls)
 ```
 
-::: {.callout-tip title="Exercise 4.3: Dice experiments"}
+::: {.callout-tip title="Exercise 4.2: Dice experiments"}
 a.  Simulate 10,000 rolls of a fair die and estimate the probability that the roll is even.
     Compare with the exact answer, $1/2$.
 b.  Simulate 10,000 rolls of *two* dice (two vectors, `die1` and `die2`), and estimate the
@@ -466,6 +458,77 @@ c.  Estimate the probability that at least one of the two dice shows a six (exac
     $11/36$). *Hint:* `|` works elementwise.
 d.  Repeat (b) a few times with only 100 rolls, without `set.seed()`. What happens to your
     estimates? And with 100,000 rolls?
+e.  Conditional probabilities, by subsetting. With 10,000 rolls of two dice, store the sums in
+    `s <- die1 + die2`, and "at least one six" in `six <- die1 == 6 | die2 == 6`. Then
+    `six[s == 10]` keeps only the rolls whose sum is 10. Estimate the probability of at least
+    one six, given that the sum is 10, and compare it with the exact answer, $2/3$.
+f.  Let $A$ be the event "the first die shows 1". Estimate $P(A \cap B)$ and $P(A)\,P(B)$,
+    first for $B$ = "the sum is 7", then for $B$ = "the sum is 2". Which pair of events looks
+    independent?
+:::
+
+::: {.callout-tip title="Exercise 4.3: Ten thousand games"}
+Back to the game of Exercise 3.3: you win £5 with a double six, you win £1 if the sum is 7,
+and you lose £1 otherwise.
+
+a.  Simulate 10,000 games (two vectors of rolls, `die1` and `die2`), and compute the profit of
+    every game in one line, by nesting one `ifelse()` inside another.
+b.  The average profit, `mean(profit)`, estimates the expected profit of the game, $E[X]$.
+    Compare it with the exact value: the profit takes the values `x <- c(5, 1, -1)` with
+    probabilities `p <- c(1, 6, 29) / 36`, so $E[X] = \sum_x x\, p_X(x)$ is `sum(x * p)`.
+    Would you play?
+c.  Estimate the probability that you make a profit, and compare it with the exact answer,
+    $7/36$.
+:::
+
+::: {.callout-note title="R's distribution functions"}
+`sample()` is enough for dice, but R knows all the standard distributions of the probability
+notes. For each distribution there are four functions, with the same name after a one-letter
+prefix. For $X \sim \text{Bin}(n, \theta)$:
+
+| Prefix | Gives | Example, $X \sim \text{Bin}(10, 0.5)$ |
+|--------|-------|---------------------------------------|
+| `d` | the pmf $p_X(x)$ (the pdf $f_X(x)$ for a continuous variable) | `dbinom(3, size = 10, prob = 0.5)` |
+| `p` | the cdf $F_X(x) = P(X \le x)$ | `pbinom(3, size = 10, prob = 0.5)` |
+| `q` | the quantile function, the inverse of the cdf (next week) | `qbinom(0.5, size = 10, prob = 0.5)` |
+| `r` | random samples | `rbinom(5, size = 10, prob = 0.5)` |
+
+The distributions of the probability notes, and their `d` function in R:
+
+| Probability notes | R | Watch out |
+|-------------------|---|-----------|
+| $\text{Bernoulli}(\theta)$ | `dbinom(x, size = 1, prob = theta)` | |
+| $\text{Bin}(n, \theta)$ | `dbinom(x, size = n, prob = theta)` | |
+| $\text{Geometric}(\theta)$ | `dgeom(x, prob = theta)` | counts the failures before the first success, as in the notes |
+| $\text{Pois}(\lambda)$ | `dpois(x, lambda = lambda)` | |
+| Discrete uniform on $\{a, \dots, b\}$ | none: use `sample(a:b, ...)` | |
+| $U(a, b)$ | `dunif(x, min = a, max = b)` | |
+| $\text{Exp}(\lambda)$ | `dexp(x, rate = lambda)` | |
+| $\text{Gamma}(\alpha, \beta)$ | `dgamma(x, shape = alpha, rate = beta)` | name the arguments: R also accepts a `scale` |
+| $\text{Beta}(\alpha, \beta)$ | `dbeta(x, shape1 = alpha, shape2 = beta)` | |
+| $N(\mu, \sigma^2)$ | `dnorm(x, mean = mu, sd = sigma)` | the standard deviation $\sigma$, *not* the variance $\sigma^2$ |
+
+All of them are vectorised: `dbinom(0:10, size = 10, prob = 0.5)` gives the whole pmf at once.
+:::
+
+::: {.callout-tip title="Exercise 4.4: A packet of seeds"}
+A packet contains 25 seeds, and each seed germinates independently with probability 0.8, so
+that the number of seeds that germinate is $X \sim \text{Bin}(25, 0.8)$. The packet promises
+"at least 18 plants".
+
+a.  Store all the values that $X$ can take in `x <- 0:25`, and its pmf in
+    `p <- dbinom(x, size = 25, prob = 0.8)`. Check that this is a valid pmf: all the values
+    are non-negative, and they sum to 1. Use `all.equal()` rather than `==` for the sum: why?
+    (Think back to Exercise 3.1.)
+b.  Compute $E[X] = \sum_x x\, p_X(x)$ and $\text{Var}(X) = E[X^2] - E[X]^2$ from `x` and `p`,
+    and check them against the formulas $n\theta$ and $n\theta(1 - \theta)$.
+c.  Compute the probability that the promise is broken, $P(X \le 17)$, in two ways: by adding
+    up the right elements of `p`, and with `pbinom()`.
+d.  Simulate 10,000 packets with `rbinom()`, and estimate the same probability as the
+    proportion of simulated packets with 17 plants or fewer. How close are you?
+e.  (Optional) Chebyshev's inequality says that $P(|X - E[X]| \ge c\,\sigma) \le 1/c^2$,
+    where $\sigma$ is the standard deviation. Compute the exact probability for $c = 2$ from
+    `x` and `p`, and compare it with the bound, $1/4$.
 :::
 
 ## What you can do now
@@ -475,5 +538,6 @@ d.  Repeat (b) a few times with only 100 rolls, without `set.seed()`. What happe
 -   Access, select and overwrite elements by position, with logical vectors, and with conditions like `x[x > 3]`.
 -   Use `ifelse()`, `any()`, `all()`, `%in%`, `max()`, `which.max()`, `which()` and friends.
 -   Simulate dice with `sample()`, and estimate probabilities with `mean()` of a logical vector.
+-   Compute pmfs, cdfs and random samples of the standard distributions with R's `d`, `p` and `r` functions, such as `dbinom()`, `pbinom()` and `rbinom()`.
 
 Next week, in @sec-week5, we stop relying only on the functions R gives us, and start writing our own.
