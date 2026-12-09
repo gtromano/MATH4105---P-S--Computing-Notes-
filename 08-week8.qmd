@@ -68,6 +68,8 @@ The length of a call to a customer-service line is exponentially distributed wit
 2.  To repeat the experiment 1000 times, you might try `sample_mean(rep(30, 1000))`. Why do you get a single number? (Look at what `rexp()` does when `n` is a vector, in `?rexp`.) Our function is not vectorised. Get 10,000 sample means of 30 calls with `map_dbl()` instead. Then research the function factory `Vectorize`, vectorise `sample_mean`, and try `rep(30, 1000)` again.
 3.  Draw a histogram (`hist()`) of 10,000 sample means for $n = 2$, $5$ and $30$. What happens to the shape as $n$ grows? Compare the standard deviation of the means with the standard error, $\sigma / \sqrt{n}$. *Hint:* you can `map` over the three values of $n$ too.
 4.  Write a lambda `ci95 <- \(x) ...` that returns the approximate 95% confidence interval $\bar x \pm t_{0.975,\, n-1}\, s / \sqrt{n}$ of a vector of data `x` (`qt()` gives the quantiles of the $t$ distribution). Simulate 10,000 samples of 30 calls, compute the interval for each, and find the proportion of intervals that contain the true mean, $\mu = 4$. Is it close to 95%? Repeat with samples of 5 calls. Which of the conditions for this interval, in the statistics notes, explains what you see?
+
+This recipe, simulate many samples and `map` an estimator over them, is one of the most useful tricks in a statistician's toolbox. It gives the *distribution of an estimator*, its sampling distribution, even when the maths is too hard to work it out by hand: from it we can read the bias, the standard error, or the coverage of an interval, as you just did. We will use it again for the bootstrap in Exercise 9.2, and to redraw the confidence intervals of the statistics notes in Exercise 10.1.
 :::
 
 ### Map 2
@@ -218,11 +220,11 @@ However, it's important to note that while recursion is a powerful concept, it c
 
 ::: {.callout-tip title="Exercise 8.3: Fixing GPT Shenanigans"}
 
-Welcome to the future! As of January 2023, the most advanced Generative Pre-trained Transformer (like GPT-4) is about as skilled as a newbie coder.
+Back in 2023, the most advanced Generative Pre-trained Transformer (like GPT-4) was about as skilled as a newbie coder. Today they still make errors, but those are at a PhD level often. But since you're an undergraduate, you can already start getting trained on fixing some LLM code from three years ago.
 
-In your journey, you’ll definitely cross paths with these models if you haven't already. They’re cool, they’re trendy, everyone is talking about them, and they're putting at risk half of the desk-job market. **But remember, they’re not flawless.**
+In your journey, you’ve surely crossed paths with these models already. They’re cool, they’re trendy, everyone is talking about them, and they're putting at risk half of the desk-job market. **But remember, they’re not flawless.**
 
-To show you what I mean, I challenged GPT-4 to code the Fibonacci sequence using a reduce statement. Check out the R solution it came up with below. I copied the script without modifications:
+To show you what I mean, back then I challenged GPT-4 to code the Fibonacci sequence using a reduce statement. Check out the R solution it came up with below. I copied the script without modifications:
 ```{r}
 #| eval: false
 library(purrr)
@@ -246,11 +248,7 @@ print(fibonacci_series(10))
 **You can see it is clearly broken**. Imagine you’re now in the hot seat, interviewing for a top-tier IT company. They slide this code across the table and ask you to either debug the AI’s solution or come up with a better one. Could you rise to the challenge and secure the job?
 :::
 
-## Doing Linear Algebra (optional)
-
-::: {.callout-note title="Optional section"}
-This section, and its exercise, are optional: we will not need matrices in the rest of these notes. It is a short tour of how R handles them, for the curious.
-:::
+## Doing Linear Algebra
 
 ### Building Matrices
 
@@ -434,6 +432,7 @@ R is a multi-paradigm language. This means that it has functional programming fe
 -   Apply a function to every element of a vector with `map()` and its typed versions (`map_dbl()`, `map_chr()`, ...), and to two or more vectors with `map2()` and `pmap()`.
 -   Fold a vector down to a single value with `reduce()`.
 -   Generalise FizzBuzz to any list of divisors and phrases.
--   *(Optional)* Write a recursive function, and know why we rarely do; build, multiply, transpose and invert matrices.
+-   Build, multiply, transpose and invert matrices, and estimate the coefficients of a linear model.
+-   *(Optional)* Write a recursive function, and know why we rarely do.
 
 Next week, in @sec-week9, we meet the data frame, the single most important object in applied statistics, and the `tidyverse` tools to handle it.

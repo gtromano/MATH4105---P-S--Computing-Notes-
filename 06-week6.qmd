@@ -205,8 +205,8 @@ compute_fibonacci(20)
 This solution is better on a lot of ways. The calculation logic of the
 Fibonacci sequence is encapsulated within its own function,
 `update_fibonacci`. Now, suppose you found a better method to deal with
-that, you'd only need to change that part (spoiler: you can, ask a GPT
-model if it has ways to improve on `update_fibonacci`).
+that, you'd only need to change that part (spoiler: you can, ask an LLM
+if it has ways to improve on `update_fibonacci`).
 
 Also, the computation of the full Fibonacci sequence is encapsulated in
 its own function, `compute_fibonacci`! This makes the code more
@@ -372,28 +372,37 @@ variable to keep track of whether we've found a number that meets our
 condition. If we have, we skip the rest of the loop iterations without
 explicitly using a `break` statement.
 
-::: {.callout-tip title="Exercise 6.2: Got, got, need"}
-Each packet of football stickers contains one sticker, equally likely to be any of the 20
-stickers of the album, and sticker number 1 is the shiny one. Opening a packet is
+::: {.callout-tip title="Exercise 6.2: Surprise mechanics"}
+Back in the 90s, if you had a stats and probability course, you'd probably have had some random
+football stickers draw, or some Pokémon cards reference ("Gotta catch 'em all!" is literally
+part (c) of this exercise, by the way). But I'm getting old, and I feel I need to be relevant.
+And you're at university now, so football stickers are for your little cousins: you open packs
+in EA Sports FC Ultimate Team instead. Totally different thing. When the UK Parliament asked about
+them, EA explained that they are not loot boxes but "surprise mechanics", a bit like Kinder
+Surprise eggs. Let's find out what the surprise is.
+
+Say that each pack holds one player, equally likely to be any of the 20 players of a squad,
+and that player number 1 is the walkout, the one who gets the fireworks. Opening a pack is
 `sample(1:20, size = 1)`.
 
-a.  Write a function `wait_for_shiny()` that opens packets, with a `while` loop, until the
-    shiny sticker comes out, and returns the number of packets opened *before* it: the
+a.  Write a function `wait_for_walkout()` that opens packs, with a `while` loop, until the
+    walkout comes out, and returns the number of packs opened *before* it: the
     failures before the first success, as for the geometric distribution in the probability
     notes.
 b.  Call your function 10,000 times with a `for` loop, storing the results in a vector.
     Compare their mean with the expectation of a $\text{Geometric}(\theta)$ random variable,
     $(1 - \theta)/\theta$, with $\theta = 1/20$, and with the mean of 10,000 draws from
     `rgeom()`.
-c.  Write a function `complete_album()` that opens packets until each of the 20 stickers has
-    come out at least once, and returns the number of packets opened. *Hint:* start from a
-    vector of 20 `FALSE`s, `got <- rep(FALSE, 20)`, set `got[sticker] <- TRUE` after each
-    packet, and keep going while not `all(got)`.
-d.  Estimate the expected number of packets needed to complete the album from 10,000 albums.
+c.  Write a function `complete_squad()` that opens packs until each of the 20 players has
+    come out at least once, and returns the number of packs opened. *Hint:* start from a
+    vector of 20 `FALSE`s, `got <- rep(FALSE, 20)`, set `got[player] <- TRUE` after each
+    pack, and keep going while not `all(got)`.
+d.  Estimate the expected number of packs needed to complete the squad from 10,000 squads.
     The exact answer is $20\left(1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{20}\right)$:
-    compute it in one line, and compare.
+    compute it in one line, and compare. If a pack cost £1, how much would a full squad cost
+    you on average?
 
-Both functions carry a state, the packets opened so far and the stickers you have got: that is
+Both functions carry a state, the packs opened so far and the players you have got: that is
 why they need loops.
 :::
 

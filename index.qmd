@@ -28,7 +28,7 @@ All contents are still subject to change.
 
 ## Sources {.unnumbered}
 
-These notes are adapted from the first five chapters of the R programming notes for MATH245 Computational Mathematics (Lancaster University), <https://lumath245.github.io/>, written by Gaetano Romano.
+These notes are adapted from the first five chapters of the R programming notes for MATH245 Computational Mathematics (Lancaster University), <https://lumath245.github.io/>, written by Gaetano Romano, and edited for MATH4105 by Gaetano Romano.
 
 Those notes are heavily inspired from the materials of:
 
@@ -50,6 +50,7 @@ Greg Wilson, Gerard Capes, Gabriel A. Devenyi, Christina Koch, Raniere Silva, As
 (2019, July). swcarpentry/shell-novice: Software Carpentry: the UNIX shell, June 2019 (Version v2019.06.1).
 Zenodo. http://doi.org/10.5281/zenodo.3266823
 
-## Acknowledgments {.unnumbered}
-
-The authors of the MATH245 notes would like to thank Estevão Batista do Prado, Giovanna de Lauri, Katie Howgate, Lydia Kakampakou, Rebecca Killick, David Leslie, Florian Pein, Ophélie Schaller, and Chris Sherlock. Their invaluable contributions, encompassing insightful suggestions, diligent error-checking, and thoughtful exercise design, have significantly enriched this module.
+Some exercises, as well as improvements to the text, some diagrams and figures, fictional datasets and improvements to the web displays, were generated via Claude Opus 5.5 and Fable 5.1.
+Some decorative illustrations have been generated via ChatGPT.
+Some code was generated via GPT-4 (the broken example of Exercise 8.3).
+All LLM outputs were carefully checked and reviewed by Gaetano Romano, who takes full responsibility for the content of these notes, and for any errors that remain.

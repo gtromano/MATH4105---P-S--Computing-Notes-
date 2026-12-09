@@ -72,6 +72,10 @@ In the above examples, we've defined a function factory `make_power` that takes 
 
 This technique, sometimes referred as *currying*, is often used in functional programming to transform a function that takes multiple arguments into a series of functions that each take a single argument. It works with existing functions as well, and can be extremely useful in many situations, in particular when you have many arguments and you're only interested in changing one. Let's give a longer example.
 
+::: {.callout-note title="Why \"currying\"?"}
+Nothing to do with food: the name comes from the logician [Haskell Curry](https://en.wikipedia.org/wiki/Haskell_Curry), whose combinatory logic is built entirely on functions of one argument (the functional programming language Haskell is named after him too). The idea is actually older: Gottlob Frege and Moses Schönfinkel had it before him, but "Schönfinkelisation" never caught on.
+:::
+
 Let's have a look at this weird function:
 
 $$

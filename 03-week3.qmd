@@ -454,7 +454,13 @@ else blocks.
 ::: {.callout-tip title="Exercise 3.3: Two dice, as logic"}
 Two dice are rolled. Store the two faces in variables, `d1 <- 3` and `d2 <- 4`.
 
-a.  Write a logical expression for each of these events, and evaluate it: "the sum is 7", "at least one die shows a six", "both dice are even" and "the sum is more than 8". Then change the faces to `d1 <- 6` and `d2 <- 1`, re-run, and check that the answers make sense.
+a.  Write a logical expression for each of these events, and evaluate it:
+    -   "the sum is 7";
+    -   "at least one die shows a six";
+    -   "both dice are even";
+    -   "the sum is more than 8".
+
+    Then change the faces to `d1 <- 6` and `d2 <- 1`, re-run, and check that the answers make sense.
 b.  In probability, events are sets of outcomes: the intersection $A \cap B$ happens when $A$ AND $B$ happen, the union $A \cup B$ when $A$ OR $B$ happens, and the complement $A^c$ when $A$ does NOT happen. Store "the sum is 7" in `A` and "at least one die shows a six" in `B`, and compute $A \cap B$, $A \cup B$ and $A^c$ with `&`, `|` and `!`.
 c.  De Morgan's law says that $(A \cup B)^c = A^c \cap B^c$. Check that `!(a | b) == (!a & !b)` is `TRUE` for all four combinations of `TRUE` and `FALSE` for `a` and `b`.
 d.  A game: you win £5 with a double six, you win £1 if the sum is 7, and you lose £1 otherwise. With an if - else if - else statement, set a variable `profit` from `d1` and `d2` (a loss is a negative profit). Try it on a few rolls.
