@@ -50,7 +50,7 @@ Greg Wilson, Gerard Capes, Gabriel A. Devenyi, Christina Koch, Raniere Silva, As
 (2019, July). swcarpentry/shell-novice: Software Carpentry: the UNIX shell, June 2019 (Version v2019.06.1).
 Zenodo. http://doi.org/10.5281/zenodo.3266823
 
-Some exercises, as well as improvements to the text, some diagrams and figures, fictional datasets and improvements to the web displays, were generated via Claude Opus 5.5 and Fable 5.1.
+Some exercises, as well as improvements to the text, some diagrams and figures, fictional datasets and improvements to the web displays, were drafted with Claude Opus 5.5 and Fable 5.1 (2026).
 Some decorative illustrations have been generated via ChatGPT.
-Some code was generated via GPT-4 (the broken example of Exercise 8.3).
+Some code was generated via GPT-4 in 2023 (the broken example of Exercise 8.3).
 All LLM outputs were carefully checked and reviewed by Gaetano Romano, who takes full responsibility for the content of these notes, and for any errors that remain.
