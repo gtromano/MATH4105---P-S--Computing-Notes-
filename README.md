@@ -6,12 +6,19 @@ Adapted from the first five chapters of the MATH245 Computational Mathematics no
 ## Build and publish
 
 ```bash
-quarto render                # builds the book into _book/
-quarto publish gh-pages      # renders and pushes to the gh-pages branch
+quarto render                # builds the book into _book/, and updates _freeze/
 ```
 
+The book is published on GitHub Pages by a GitHub Action, `.github/workflows/publish.yml`, at every push to `main`.
+The Action does not run the R code: it reuses the results that `quarto render` stores in `_freeze/` (`freeze: auto` in `_quarto.yml`).
+So, after changing a chapter, render it locally and commit `_freeze/` together with the `.qmd`.
+If you push a changed chapter without its new frozen results, the Action tries to run R, which it does not have, and fails.
+
+One-time setup on GitHub, before the first push: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
 Each chapter is rendered in its own R session: objects a chapter needs from a previous week are recreated in its hidden setup chunk.
-Rendering needs the `tidyverse` R packages.
+Rendering needs the `tidyverse` R packages, and `spotify_sample.csv` in this folder for the target plot of Exercise 10.1.
+The Spotify files are not in this repository, as they are not public: they are in the materials repository, and students download them from Moodle.
 
 ## Figures
 

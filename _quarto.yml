@@ -1,6 +1,11 @@
 project:
   type: book
 
+# run the R code only when rendering locally; GitHub Actions reuses the
+# results stored in _freeze/ (commit it), so it needs neither R nor the data
+execute:
+  freeze: auto
+
 book:
   title: "MATH4105 - Probability and Statistics: Computing"
   author: "Gaetano Romano"
