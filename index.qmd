@@ -16,9 +16,9 @@ The module will introduce you to programming in R (with a bit of functional prog
 
 6.  Loops
 
-7.  Functional programming I
+7.  Advanced functions
 
-8.  Functional programming II
+8.  Map, reduce and linear algebra
 
 9.  Data frames
 

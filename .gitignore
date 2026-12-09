@@ -14,6 +14,10 @@
 /mtcars.csv
 /my_plot.png
 
+# data for Exercise 10.1, which students download from Moodle (not public)
+/spotify_sample.csv
+/spotify_all_songs.csv
+
 # OS / editor clutter
 .DS_Store
 *~

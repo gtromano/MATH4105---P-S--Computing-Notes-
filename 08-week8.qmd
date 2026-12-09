@@ -1,4 +1,4 @@
-# Week 8: Functional Programming II {#sec-week8}
+# Week 8: Map, Reduce and Linear Algebra {#sec-week8}
 
 ```{r}
 #| include: false

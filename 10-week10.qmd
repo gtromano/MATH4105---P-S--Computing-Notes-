@@ -168,23 +168,46 @@ ggplot(mtcars, aes(x=hp, y=mpg, colour = "blue")) +
 
 If your plot sports a legend titled `"blue"` full of red points, you now know why.
 
-::: {.callout-tip title="Exercise 10.1: Reproduce this plot"}
-Using `mtcars`, reproduce the following plot:
+::: {.callout-tip title="Exercise 10.1: Songs on Spotify"}
+
+The running example of the statistics notes is a simple random sample of 100 songs from Spotify, with the genre of each song, `playlist_genre`, its tempo in beats per minute, `tempo`, and its duration in seconds, `song_duration`.
+Download from Moodle the sample, `spotify_sample.csv`, and the much larger dataset it was taken from, `spotify_all_songs.csv`, and save them in your working directory.
+Let's redraw some of the plots of the statistics notes with ggplot.
+The exercise has two levels of completion: at the basic level we explore our sample, at the advanced level we draw many more samples from the large dataset.
+
+**Basic.** Import `spotify_sample.csv` into a data frame `spotify`, and reproduce the following plot, the boxplots of the song duration by genre of Figure 1.14 of the statistics notes:
 
 ```{r}
 #| echo: false
-#| message: false
-ggplot(mtcars, aes(x = hp, y = qsec, colour = am)) +
-  geom_point() +
-  geom_smooth(method = "lm", se = FALSE)
+spotify <- read.csv("spotify_sample.csv")
+
+ggplot(spotify, aes(x = playlist_genre, y = song_duration, fill = playlist_genre)) +
+  geom_boxplot(show.legend = FALSE)
 ```
 
--   gross horsepower `hp` on the x-axis, and the quarter-mile time `qsec` (in seconds) on the y-axis;
--   points coloured by transmission (`am`);
--   one straight line per transmission: these come from an extra layer, `geom_smooth(method = "lm", se = FALSE)`, which draws the least-squares (regression) line through the points.
+-   the genre on the x-axis, and the song duration on the y-axis;
+-   a different colour for each genre: `fill` works like `colour`, but colours the inside of a shape rather than its border;
+-   no legend, as it would only repeat the x-axis: add `show.legend = FALSE` to the layer.
 
-Does more horsepower mean a faster quarter mile? Does the relationship differ between
-transmissions? What happens if you move `colour = am` from `ggplot()` into `geom_point()`?
+Then:
+
+1.  Change one line of your code to plot the tempo instead. Which genre has the lowest median tempo? Which one has the least variable tempo?
+
+2.  Draw a scatterplot of the tempo against the song duration, as in Figure 1.12, with the points coloured by genre. Is there much of a relationship between the two?
+
+**Advanced.** In Example 3.1.4 of the statistics notes, the 95% confidence interval for the mean song duration, from our sample, is $\bar x \pm t_{0.975,\, n-1}\, s / \sqrt{n} = (205.937, 229.557)$ seconds.
+To see what "95% confident" means, Figure 3.2 then draws 25 samples of 100 songs from the large dataset, which the statistics notes call the *population*, and checks how many of the 25 intervals capture the population mean $\mu$.
+Let's redraw it.
+
+1.  Import `spotify_all_songs.csv` into a data frame `population`. How many songs are there? Compute the population mean of the song duration, and store it in `mu`.
+
+2.  Check your lambda `ci95` from Exercise 8.1 on our sample (or write it now): `ci95(spotify$song_duration)` should give the interval of Example 3.1.4, up to rounding.
+
+3.  Write a lambda that, given a sample number `i`, draws a sample of 100 songs with `slice_sample(population, n = 100)`, and returns a data frame with one row: the sample number, the sample mean of the song duration, and the lower and upper ends of its interval. Unlike in Exercise 9.2, there is no `replace = TRUE`: we draw new samples from the population, rather than resampling our one sample as in the bootstrap.
+
+4.  After `set.seed(4105)`, get the intervals of 25 samples in one data frame with `map` and `reduce`, and add a logical column `covers`, which is `TRUE` when the interval contains `mu`.
+
+5.  Plot one horizontal interval per sample, coloured by `covers`, with `geom_pointrange(aes(x = mean, xmin = lower, xmax = upper, y = sample, colour = covers))`, and a dashed vertical line at the population mean with `geom_vline(xintercept = mu, linetype = "dashed")`. How many of your 25 intervals miss $\mu$? How many would you expect to miss? Try a few other seeds.
 :::
 
 ### Advanced plots (optional)
